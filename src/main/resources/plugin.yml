@@ -276,6 +276,12 @@ commands:
     permission: "cxyz.print"
     aliases: []
 
+  skin:
+    description: Change your skin appearance in-game
+    usage: /skin <skin-owner> [player]
+    permission: "cxyz.skin"
+    aliases: []
+
   show:
     description: Display text to a player using the message parser
     usage: /show [content] [-actionBar]
@@ -567,6 +573,11 @@ permissions:
     default: op
 
   cxyz.test:
+    default: op
+
+  cxyz.skin:
+    default: op
+  cxyz.skin.others:
     default: op
 
   cxyz.show:

@@ -20,5 +20,23 @@
       </option>
     </inspection_tool>
     <inspection_tool class="JavaPrintToLogpoint" enabled="false" level="DEBUGGER_SUGGESTION" enabled_by_default="false" />
+    <inspection_tool class="VulnerableLibrariesLocal" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="isIgnoringEnabled" value="true" />
+      <option name="ignoredModules">
+        <list>
+          <option value="cxyz" />
+        </list>
+      </option>
+      <option name="ignoredPackages">
+        <list>
+          <option value="io.undertow:undertow-core:2.4.4.Final" />
+        </list>
+      </option>
+      <option name="ignoredReasons">
+        <list>
+          <option value="no new version" />
+        </list>
+      </option>
+    </inspection_tool>
   </profile>
 </component>

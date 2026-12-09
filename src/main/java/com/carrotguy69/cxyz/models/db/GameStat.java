@@ -155,6 +155,6 @@ public class GameStat {
 
     public void sync() {
         this.version += 1;
-        Request.postRequest(apiEndpoint + "/gameStat/set", gson.toJson(this));
+        Request.postRequest(apiBase + "/gameStat/set", gson.toJson(this));
     }
 }

@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.HashMap;
 import java.util.stream.Collectors;
 
-import static com.carrotguy69.cxyz.CXYZ.apiEndpoint;
+import static com.carrotguy69.cxyz.CXYZ.apiBase;
 import static com.carrotguy69.cxyz.CXYZ.gson;
 import static com.carrotguy69.cxyz.CXYZ.punishmentIDMap;
 import static com.carrotguy69.cxyz.CXYZ.punishmentSeq;
@@ -210,7 +210,7 @@ public class Punishment {
         body.put("punishment", this);
         // Hassle-free "wrapper" ^
 
-        Request.postRequest(apiEndpoint + "/punishment/set", gson.toJson(body));
+        Request.postRequest(apiBase + "/punishment/set", gson.toJson(body));
     }
 
     public void edit() {
@@ -220,13 +220,13 @@ public class Punishment {
         body.put("punishment", this);
         // Hassle-free "wrapper" ^
 
-        Request.postRequest(apiEndpoint + "/punishment/edit", gson.toJson(body));
+        Request.postRequest(apiBase + "/punishment/edit", gson.toJson(body));
     }
 
     public void delete() {
         punishmentIDMap.remove(this.getID(), this);
 
-        Request.postRequest(apiEndpoint + "/punishment/delete", gson.toJson(Map.of("id", this.id)));
+        Request.postRequest(apiBase + "/punishment/delete", gson.toJson(Map.of("id", this.id)));
     }
 
     // Static methods

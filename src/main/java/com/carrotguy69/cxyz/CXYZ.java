@@ -49,9 +49,11 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.PluginManager;
-import org.bukkit.plugin.SimplePluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.profile.PlayerTextures;
+import org.bukkit.profile.PlayerProfile;
 import org.bukkit.scheduler.BukkitRunnable;
+import net.kyori.adventure.text.Component;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -82,7 +84,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static FileConfiguration configYaml;
 
     public static String apiIdentifier;
-    public static String apiEndpoint;
+    public static String apiBase;
     public static String apiSecret;
     public static int requestTimeoutMillis;
 
@@ -124,6 +126,13 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static Map<UUID, Long> lastMessage = new HashMap<>();
     public static Map<UUID, Long> lastCommand = new ConcurrentHashMap<>();
     public static Map<UUID, Map<String, Long>> lastCommandByLine = new ConcurrentHashMap<>();
+
+    // Stores by lowercase username (not case-correct), and contains an object with the correct username and textures
+    public static Map<String, CachedPlayerProfile> cachedSkins = new HashMap<>();
+    public static Map<UUID, PlayerProfile> originalPlayerProfiles = new HashMap<>();
+
+    // A class for storing textures for the cachedSkins hashmap. Contains the case-correct username and textures
+    public record CachedPlayerProfile(String trueUsername, PlayerTextures textures) {}
 
     public static int punishmentSeq = 0;
     public static int partyInvitesExpireAfter;
@@ -211,11 +220,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
         try {
             PluginManager pm = Bukkit.getPluginManager();
 
-            if (!(pm instanceof SimplePluginManager)) {
-                throw new IllegalStateException("Unsupported PluginManager: " + pm.getClass());
-            }
-
-            Field field = SimplePluginManager.class.getDeclaredField("commandMap");
+            Field field = findField(pm.getClass(), "commandMap");
             field.setAccessible(true);
 
             CommandMap map = (CommandMap) field.get(pm);
@@ -229,6 +234,17 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
         } catch (Exception e) {
             throw new RuntimeException("Failed to access CommandMap", e);
         }
+    }
+
+    private static Field findField(Class<?> type, String name) throws NoSuchFieldException {
+        for (Class<?> current = type; current != null; current = current.getSuperclass()) {
+            try {
+                return current.getDeclaredField(name);
+            } catch (NoSuchFieldException ignored) {
+                // The field may be declared on a superclass of the server's plugin manager.
+            }
+        }
+        throw new NoSuchFieldException(name);
     }
 
     @SuppressWarnings("unchecked")
@@ -287,7 +303,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
         // Maybe should wait until far later, but need to account for plugin restarts with plugman.
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             for (Player p : Bukkit.getOnlinePlayers()) {
-                onJoin(new PlayerJoinEvent(p, ""));
+                onJoin(new PlayerJoinEvent(p, Component.empty()));
             }
         }, 1L);
 
@@ -312,11 +328,11 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
         shutdownFlag = true;
 
         if (thisServer != null) {
-            Request.postRequest(apiEndpoint + "/mark_offline", gson.toJson(Map.of("server", thisServer)));
+            Request.postRequest(apiBase + "/mark_offline", gson.toJson(Map.of("server", thisServer)));
         }
 
         for (Player p : Bukkit.getOnlinePlayers()) {
-            onLeave(new PlayerQuitEvent(p, ""));
+            onLeave(new PlayerQuitEvent(p, Component.empty(), PlayerQuitEvent.QuitReason.KICKED));
             p.kickPlayer("");
         }
 

@@ -6,6 +6,7 @@ public enum MessageKey {
     COMMAND_NO_ACCESS("errors.command.no-access"),
     COMMAND_WRONG_SERVER("errors.command.wrong-server"),
     COMMAND_PLAYER_ONLY("errors.command.player-only"),
+    COMMAND_UNEXPECTED_FAILURE("errors.command.unexpected"),
 
 
     PLAYER_IS_SELF("errors.player.is-self"),
@@ -360,6 +361,11 @@ public enum MessageKey {
 
     RELOAD_SUCCESS("commands.reload.success"),
     RELOAD_FAIL("commands.reload.fail"),
+
+    SKIN_APPLIED("commands.skin.applied"),
+    SKIN_APPLIED_SELF("commands.skin.applied-to-self"),
+    SKIN_NOT_FOUND("commands.skin.not-found"),
+    SKIN_RESET("commands.skin.reset"),
 
     SMITE("commands.smite"),
     SMITE_ALL("commands.smite-all"),

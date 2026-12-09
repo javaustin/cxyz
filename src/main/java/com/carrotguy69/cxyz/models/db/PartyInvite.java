@@ -27,11 +27,11 @@ public class PartyInvite {
     }
 
     public void delete() {
-        Request.postRequest(apiEndpoint + "/partyInvite/delete", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/partyInvite/delete", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
     }
 
     public void create() {
-        Request.postRequest(apiEndpoint + "/partyInvite/create", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/partyInvite/create", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
     }
 
     public NetworkPlayer getInviter() {

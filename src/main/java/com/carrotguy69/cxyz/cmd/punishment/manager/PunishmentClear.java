@@ -75,7 +75,7 @@ public class PunishmentClear implements CommandExecutor {
 
         MessageUtils.sendParsedMessage(sender, MessageKey.PUNISHMENT_CLEAR, commonMap);
 
-        Request.postRequest(apiEndpoint + "/punishment/clear", gson.toJson(Map.of("uuid", target.getUUID().toString())));
+        Request.postRequest(apiBase + "/punishment/clear", gson.toJson(Map.of("uuid", target.getUUID().toString())));
 
         return true;
     }

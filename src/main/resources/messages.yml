@@ -115,6 +115,7 @@ errors:
     cooldown-message: "&cPlease wait {remaining-seconds} seconds before using this command again."                             # Available placeholders: {remaining-seconds}
     wrong-server: "&cYou cannot use this command on this server!"                                                              # Available placeholders: none
     player-only: "&cThis command must be used by a player!"                                                                    # Available placeholders: none
+    unexpected: "&cThis command failed unexpectedly!"                                                                          # Available placeholders: none
 
   player:
     is-self: "&cYou cannot use this command on yourself!"                                                                      # Available placeholders: none
@@ -639,6 +640,12 @@ commands:
   reload:
     success: "&aSuccessfully reloaded plugin in &7{time}ms&a!"                                                                 # Available placeholders: {time}
     fail: "&cFailed to reload plugin! {error}"                                                                                 # Available placeholders: {error}
+
+  skin:
+    applied: "&aEquipped skin {skin-owner-name} to {player}!"                                                                  # Available placeholders: {skin-owner-name}, {player}, {player-display-name}, {player-rank-color}, ...
+    applied-to-self: "&aEquipped skin {skin-owner-name}!"                                                                      # Available placeholders: {skin-owner-name}, {player}, {player-display-name}, {player-rank-color}, ...
+    not-found: "&cSkin not found!"                                                                                             # Available placeholders: {skin-owner-name}, {player}, {player-display-name}, {player-rank-color}, ...
+    reset: "&aSkin reset!"                                                                                                     # Available placeholders: none
 
   smite: "&aSmiting {player-display-name}."                                                                                    # Available placeholders: {player}, {player-display-name}, {player-rank-color}, ...
   smite-all: "&aSmiting {amount} targets."                                                                                     # Available placeholders: {amount}

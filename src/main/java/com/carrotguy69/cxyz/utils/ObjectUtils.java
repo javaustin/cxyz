@@ -172,36 +172,29 @@ public class ObjectUtils {
          String value = input.trim();
 
          try {
+             Number parsed;
 
              if (clazz == Integer.class) {
-                 return (T) Integer.valueOf(value);
+                 parsed = Integer.valueOf(value);
+             } else if (clazz == Long.class) {
+                 parsed = Long.valueOf(value);
+             } else if (clazz == Double.class) {
+                 parsed = Double.valueOf(value);
+             } else if (clazz == Float.class) {
+                 parsed = Float.valueOf(value);
+             } else if (clazz == Short.class) {
+                 parsed = Short.valueOf(value);
+             } else if (clazz == Byte.class) {
+                 parsed = Byte.valueOf(value);
+             } else {
+                 throw new IllegalArgumentException("Unsupported number type: " + clazz.getName());
              }
 
-             if (clazz == Long.class) {
-                 return (T) Long.valueOf(value);
-             }
-
-             if (clazz == Double.class) {
-                 return (T) Double.valueOf(value);
-             }
-
-             if (clazz == Float.class) {
-                 return (T) Float.valueOf(value);
-             }
-
-             if (clazz == Short.class) {
-                 return (T) Short.valueOf(value);
-             }
-
-             if (clazz == Byte.class) {
-                 return (T) Byte.valueOf(value);
-             }
+             return clazz.cast(parsed);
          }
          catch (NumberFormatException ex) {
              throw new IllegalArgumentException("Invalid number: '" + input + "'", ex);
          }
-
-         throw new IllegalArgumentException("Unsupported number type: " + clazz.getName());
     }
 
     public static boolean isValidNumber(String input) {

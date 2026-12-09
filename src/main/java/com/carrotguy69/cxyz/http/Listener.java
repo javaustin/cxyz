@@ -187,15 +187,15 @@ public final class Listener {
         List<String> toPlayers = new ArrayList<>();
 
         if (map.containsKey("format_map")) {
-            formatMap = (Map<String, Object>) map.get("format_map");
+            formatMap = asObjectMap(map.get("format_map"));
         }
 
         if (map.containsKey("to_channels")) {
-            toChannels = (List<String>) map.get("to_channels");
+            toChannels = asStringList(map.get("to_channels"));
         }
 
         if (map.containsKey("to_players")) {
-            toPlayers = (List<String>) map.get("to_players");
+            toPlayers = asStringList(map.get("to_players"));
         }
 
         boolean toAllPlayers = (toPlayers.size() == 1 && toPlayers.get(0).equalsIgnoreCase("*")) || (toChannels.isEmpty() && toPlayers.isEmpty());
@@ -231,6 +231,22 @@ public final class Listener {
                 MessageUtils.sendParsedMessage(p, content, formatMap);
             }
         }
+    }
+
+    private static Map<String, Object> asObjectMap(Object value) {
+        if (!(value instanceof Map<?, ?> map)) {
+            return new HashMap<>();
+        }
+        Map<String, Object> result = new HashMap<>();
+        map.forEach((key, entryValue) -> result.put(String.valueOf(key), entryValue));
+        return result;
+    }
+
+    private static List<String> asStringList(Object value) {
+        if (!(value instanceof List<?> list)) {
+            return new ArrayList<>();
+        }
+        return list.stream().map(String::valueOf).toList();
     }
 
     private static void authenticateRequest(HttpServerExchange exchange, String payload) throws Exception {

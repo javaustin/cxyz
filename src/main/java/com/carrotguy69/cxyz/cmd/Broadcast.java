@@ -65,7 +65,7 @@ public class Broadcast implements CommandExecutor {
             // The announcement is sent to the API first, and then the API sends it back to us as a recipient server.
             // I am aware this solution increases latency, but it is better than reworking the backend
             Map<String, Object> map = Map.of("content", content, "format_map", formatMap,"to_players", List.of("*"));
-            Request.postRequest(apiEndpoint + "/send_message", gson.toJson(map));
+            Request.postRequest(apiBase + "/send_message", gson.toJson(map));
             return;
         }
 

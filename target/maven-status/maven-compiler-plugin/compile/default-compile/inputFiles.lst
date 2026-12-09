@@ -176,6 +176,7 @@ C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\exceptions
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\events\custom\LevelUpEvent.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\UUID.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\cosmetic\CosmeticEnable.java
+C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\tabCompleters\Skin.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\utils\CommandUtils.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\Test.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\coins\CoinsSet.java
@@ -203,6 +204,7 @@ C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\http\Shipm
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\xp\XPAdd.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\tabCompleters\AnyPlayer.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\tabCompleters\LocalOnlinePlayer.java
+C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\Skin.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\events\bukkit\DropEvent.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\models\config\shorthand\utils\ShorthandUtils.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\channel\ChannelUnignore.java

@@ -73,22 +73,10 @@ public class ChatCooldownRule {
             for (Map<?, ?> map : CXYZ.configYaml.getMapList("chat-cooldowns")) {
                 int ruleCooldown = ((Number) map.get("cooldown")).intValue();
 
-                List<String> ruleAffectedRanks = (List<String>) map.get("affected-ranks");
-                List<String> ruleExemptRanks = (List<String>) map.get("exempt-ranks");
-                List<String> ruleAffectedChannels = (List<String>) map.get("affected-channels");
-                List<String> ruleExemptChannels = (List<String>) map.get("exempt-channels");
-
-                if (ruleAffectedRanks == null)
-                    ruleAffectedRanks = List.of();
-
-                if (ruleExemptRanks == null)
-                    ruleExemptRanks = List.of();
-
-                if (ruleAffectedChannels == null)
-                    ruleAffectedChannels = List.of();
-
-                if (ruleExemptChannels == null)
-                    ruleExemptChannels = List.of();
+                List<String> ruleAffectedRanks = asStringList(map.get("affected-ranks"));
+                List<String> ruleExemptRanks = asStringList(map.get("exempt-ranks"));
+                List<String> ruleAffectedChannels = asStringList(map.get("affected-channels"));
+                List<String> ruleExemptChannels = asStringList(map.get("exempt-channels"));
 
                 List<PlayerRank> affectedRanks = new ArrayList<>();
 
@@ -138,6 +126,13 @@ public class ChatCooldownRule {
 //        }
 
         return results;
+    }
+
+    private static List<String> asStringList(Object value) {
+        if (!(value instanceof List<?> list)) {
+            return List.of();
+        }
+        return list.stream().map(String::valueOf).toList();
     }
 
 }

@@ -133,20 +133,20 @@ public class Party {
 
     public void sync() {
         // For party transferring: do not change the owner UUID and sync. The database will not know which value to update. Delete the party and create a new one.
-        Request.postRequest(apiEndpoint + "/party/sync", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
+        Request.postRequest(apiBase + "/party/sync", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
 
         
     }
 
     public void create() {
-        Request.postRequest(apiEndpoint + "/party/create", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
+        Request.postRequest(apiBase + "/party/create", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
     }
 
     public void delete() {
         parties.remove(UUID.fromString(this.ownerUUID), this);
         partyInvites.removeAll(UUID.fromString(this.ownerUUID));
 
-        Request.postRequest(apiEndpoint + "/party/delete", gson.toJson(Map.of("sender_uuid", this.ownerUUID)));
+        Request.postRequest(apiBase + "/party/delete", gson.toJson(Map.of("sender_uuid", this.ownerUUID)));
     }
 
     public void announce(String text, Map<String, Object> formatMap) {

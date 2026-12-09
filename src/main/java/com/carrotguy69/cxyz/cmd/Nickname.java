@@ -87,6 +87,7 @@ public class Nickname implements CommandExecutor {
         }
 
         np.setNickname(args[0]);
+
         np.getPlayer().setDisplayName(np.getTopRank().getColor() + args[0]);
         np.getPlayer().setPlayerListName(np.getDisplayName());
         np.sync();

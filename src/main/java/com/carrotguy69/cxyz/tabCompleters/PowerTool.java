@@ -12,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class PowerTool implements TabCompleter {
@@ -68,11 +69,9 @@ public class PowerTool implements TabCompleter {
             }
         }
 
-
-        if (results.isEmpty()) {
+        if (results.isEmpty() && Arrays.stream(args).noneMatch(s -> List.of("-r", "-l").contains(s))) {
             results.add("-r");
             results.add("-l");
-            results.add("-b");
         }
 
         return results;

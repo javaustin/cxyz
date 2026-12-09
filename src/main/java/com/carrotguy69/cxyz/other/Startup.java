@@ -73,6 +73,7 @@ import com.carrotguy69.cxyz.tabCompleters.Privacy;
 import com.carrotguy69.cxyz.tabCompleters.Rank;
 import com.carrotguy69.cxyz.tabCompleters.LocalOnlinePlayerAndToggle;
 import com.carrotguy69.cxyz.tabCompleters.SilentTabCompleter;
+import com.carrotguy69.cxyz.tabCompleters.Skin;
 import com.carrotguy69.cxyz.tabCompleters.Toggle;
 import org.bukkit.Bukkit;
 
@@ -82,7 +83,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import static com.carrotguy69.cxyz.CXYZ.apiEndpoint;
+import static com.carrotguy69.cxyz.CXYZ.apiBase;
 import static com.carrotguy69.cxyz.CXYZ.gson;
 import static com.carrotguy69.cxyz.CXYZ.initializedMap;
 import static com.carrotguy69.cxyz.CXYZ.listener;
@@ -126,6 +127,9 @@ public class Startup {
 
             Objects.requireNonNull(plugin.getCommand("ping")).setExecutor(new Ping());
             Objects.requireNonNull(plugin.getCommand("ping")).setTabCompleter(new OnlinePlayer());
+
+            Objects.requireNonNull(plugin.getCommand("skin")).setExecutor(new com.carrotguy69.cxyz.cmd.Skin());
+            Objects.requireNonNull(plugin.getCommand("skin")).setTabCompleter(new Skin());
 
             Objects.requireNonNull(plugin.getCommand("show")).setExecutor(new com.carrotguy69.cxyz.cmd.Show());
             Objects.requireNonNull(plugin.getCommand("show")).setTabCompleter(new Show());
@@ -209,7 +213,7 @@ public class Startup {
             Objects.requireNonNull(plugin.getCommand("smite")).setTabCompleter(new com.carrotguy69.cxyz.tabCompleters.SilentTabCompleter(new LocalOnlineAllPlayer()));
 
             Objects.requireNonNull(plugin.getCommand("reply")).setExecutor(new MessageReply());
-            Objects.requireNonNull(plugin.getCommand("reply")).setTabCompleter(new Blank()); // blank tab completer, to stop Bukkit from automatically filling arguments
+            Objects.requireNonNull(plugin.getCommand("reply")).setTabCompleter(new Blank());
 
             Objects.requireNonNull(plugin.getCommand("reload")).setExecutor(new Reload());
             Objects.requireNonNull(plugin.getCommand("reload")).setTabCompleter(new Blank());
@@ -238,8 +242,8 @@ public class Startup {
             Objects.requireNonNull(plugin.getCommand("enchanttable")).setTabCompleter(new com.carrotguy69.cxyz.tabCompleters.SilentTabCompleter(new LocalOnlinePlayer()));
 
 
-            Objects.requireNonNull(plugin.getCommand("powertool")).setExecutor(new SilentCommandExecutor(new PowerTool()));
-            Objects.requireNonNull(plugin.getCommand("powertool")).setTabCompleter(new com.carrotguy69.cxyz.tabCompleters.SilentTabCompleter(new com.carrotguy69.cxyz.tabCompleters.PowerTool()));
+            Objects.requireNonNull(plugin.getCommand("powertool")).setExecutor(new PowerTool());
+            Objects.requireNonNull(plugin.getCommand("powertool")).setTabCompleter(new com.carrotguy69.cxyz.tabCompleters.PowerTool());
 
             // MOD //
             Objects.requireNonNull(plugin.getCommand("ban")).setExecutor(new Ban());
@@ -293,7 +297,7 @@ public class Startup {
             }
         }
 
-        Request.postRequest(apiEndpoint + "/cache", gson.toJson(Map.of("tables", list)));
+        Request.postRequest(apiBase + "/cache", gson.toJson(Map.of("tables", list)));
     }
 
     public static void registerPlaceholders() {

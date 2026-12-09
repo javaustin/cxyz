@@ -31,7 +31,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static com.carrotguy69.cxyz.CXYZ.apiEndpoint;
+import static com.carrotguy69.cxyz.CXYZ.apiBase;
 import static com.carrotguy69.cxyz.CXYZ.cosmetics;
 import static com.carrotguy69.cxyz.CXYZ.defaultRank;
 import static com.carrotguy69.cxyz.CXYZ.enabledCosmeticTypes;
@@ -897,11 +897,11 @@ public class NetworkPlayer {
 
     public void sync() {
         this.version += 1;
-        Request.postRequest(apiEndpoint + "/user/modify", gson.toJson(this));
+        Request.postRequest(apiBase + "/user/modify", gson.toJson(this));
     }
 
     public void create() {
-        Request.postRequest(apiEndpoint + "/user/create", gson.toJson(this));
+        Request.postRequest(apiBase + "/user/create", gson.toJson(this));
     }
 
     public boolean isMuted() {
@@ -938,7 +938,7 @@ public class NetworkPlayer {
 
         else {
             // If the player is NOT on our current server, we are going to send a request to the API. The API then sends requests to game servers
-            Request.postRequest(apiEndpoint + "/send_message", gson.toJson(
+            Request.postRequest(apiBase + "/send_message", gson.toJson(
                     Map.of(
                             "content", String.join("\n", content),
                             "format_map", formatMap,
@@ -955,7 +955,9 @@ public class NetworkPlayer {
     }
 
     public void updateDisplayNames() {
-        if (this.getPlayer() == null)
+        Player p = this.getPlayer();
+
+        if (p == null)
             return;
 
         if (playerDefaultDisplayName != null && !playerDefaultDisplayName.isBlank())

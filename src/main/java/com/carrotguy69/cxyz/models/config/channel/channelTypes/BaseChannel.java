@@ -11,7 +11,6 @@ import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
-import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 
 import java.util.ArrayList;
@@ -260,7 +259,7 @@ public abstract class BaseChannel {
         Logger.debugMessage("Channel message content (stripped): " + stripped);
 
         if (forwardToOtherServers) {
-            Request.postRequest(apiEndpoint + "/send_message", gson.toJson(
+            Request.postRequest(apiBase + "/send_message", gson.toJson(
                     Map.of(
                             "to_channels", List.of(this.getName()),
                             "content", chatFormat,

@@ -18,6 +18,7 @@ com\carrotguy69\cxyz\messages\MessageKey.class
 com\carrotguy69\cxyz\http\ShipmentDelivery$FriendRequestShipmentWrapper.class
 com\carrotguy69\cxyz\messages\utils\SimpleTextComponent$Action.class
 com\carrotguy69\cxyz\cmd\friend\FriendAdd.class
+com\carrotguy69\cxyz\CXYZ$CachedPlayerProfile.class
 com\carrotguy69\cxyz\webhook\WebhookMessageParser.class
 com\carrotguy69\cxyz\cmd\rank\RankAdd.class
 com\carrotguy69\cxyz\models\config\channel\coreChannels\PartyChannel.class
@@ -55,6 +56,7 @@ com\carrotguy69\cxyz\events\bukkit\JoinEvent.class
 com\carrotguy69\cxyz\cmd\ignore\Unignore.class
 com\carrotguy69\cxyz\cmd\xp\XPSet.class
 com\carrotguy69\cxyz\utils\JsonConverters$3.class
+com\carrotguy69\cxyz\cmd\Skin.class
 com\carrotguy69\cxyz\events\bukkit\DropEvent.class
 com\carrotguy69\cxyz\cmd\punishment\Warn.class
 com\carrotguy69\cxyz\webhook\DiscordEmbed$Author.class
@@ -232,6 +234,7 @@ com\carrotguy69\cxyz\tabCompleters\AnyPlayer.class
 com\carrotguy69\cxyz\cmd\coins\CoinsSet.class
 com\carrotguy69\cxyz\cmd\cosmetic\CosmeticBuy.class
 com\carrotguy69\cxyz\models\config\cosmetics\ActiveCosmeticLoader$3.class
+com\carrotguy69\cxyz\tabCompleters\Skin.class
 com\carrotguy69\cxyz\utils\TimeUtils.class
 com\carrotguy69\cxyz\cmd\cosmetic\_CosmeticExecutor.class
 com\carrotguy69\cxyz\tabCompleters\Unmute.class

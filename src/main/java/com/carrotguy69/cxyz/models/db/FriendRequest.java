@@ -24,11 +24,11 @@ public class FriendRequest {
     }
 
     public void delete() {
-        Request.postRequest(apiEndpoint + "/friendRequest/delete", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/friendRequest/delete", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
     }
 
     public void create() {
-        Request.postRequest(apiEndpoint + "/friendRequest/create", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/friendRequest/create", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
     }
 
     public NetworkPlayer getSender() {

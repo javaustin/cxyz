@@ -22,18 +22,18 @@
 #   this-server.identifier - An identifiable name for this server (e.g. "HUB-1"). Avoid spaces.
 #   this-server.secret     - A secret key used to authenticate server-to-server HTTP requests.
 #   api.identifier         - The identifier of the backend API server.
-#   api.endpoint           - The publicly reachable URL of the backend API server
+#   api.base           - The publicly reachable URL of the backend API server
 #                            (e.g. https://api.cerrot.xyz).
 #   api.secret             - A secret key used to authenticate requests to the backend API.
 #
 # The identifier and secret values must match the corresponding server/API credentials.
 this-server:
-  identifier: "ENV:IDENTIFIER"
-  secret: "ENV:SECRET"
+  identifier: "ENV:SERVER_IDENTIFIER"
+  secret: "ENV:SERVER_SECRET"
 
 api:
   identifier: "ENV:API_IDENTIFIER"
-  endpoint: "ENV:API_ENDPOINT"
+  base: "ENV:API_BASE"
   secret: "ENV:API_SECRET"
 
 
@@ -586,7 +586,7 @@ command-cooldowns:
       affected-ranks: [default]
       exempt-ranks: [admin, mod]
       scope: all
-      
+
     - affected-commands:
         - heal
       cooldown: 10

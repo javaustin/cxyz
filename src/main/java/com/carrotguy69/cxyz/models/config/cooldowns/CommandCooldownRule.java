@@ -136,10 +136,10 @@ public class CommandCooldownRule {
         }
 
         for (Map<?, ?> map : section.getMapList("per-command-rules")) {
-            List<String> affectedCommands = (List<String>) map.get("affected-commands");
+            List<String> affectedCommands = asStringList(map.get("affected-commands"));
             int ruleCooldown = ((Number) map.get("cooldown")).intValue();
-            List<String> ruleAffectedRanks = (List<String>) map.get("affected-ranks");
-            List<String> ruleExemptRanks = (List<String>) map.get("exempt-ranks");
+            List<String> ruleAffectedRanks = asStringList(map.get("affected-ranks"));
+            List<String> ruleExemptRanks = asStringList(map.get("exempt-ranks"));
             String ruleScope = map.containsKey("scope") ? (String) map.get("scope") : "cmd";
 
             if (ruleAffectedRanks == null)
@@ -175,6 +175,13 @@ public class CommandCooldownRule {
         CXYZ.registerPermission("cxyz.command-cooldown-bypass.*", PermissionDefault.OP);
 
         return results;
+    }
+
+    private static List<String> asStringList(Object value) {
+        if (!(value instanceof List<?> list)) {
+            return List.of();
+        }
+        return list.stream().map(String::valueOf).toList();
     }
 
     public static boolean isGlobalExemptCommand(String commandLine) {

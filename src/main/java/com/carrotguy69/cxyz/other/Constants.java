@@ -11,7 +11,6 @@ import com.carrotguy69.cxyz.models.config.cosmetics.Cosmetic;
 import com.carrotguy69.cxyz.models.config.PlayerRank;
 import com.carrotguy69.cxyz.models.config.channel.channelTypes.CoreChannel;
 import com.carrotguy69.cxyz.models.config.channel.channelTypes.CustomChannel;
-import com.carrotguy69.cxyz.models.config.channel.channelTypes.BaseChannel;
 import com.carrotguy69.cxyz.models.config.channel.registry.ChannelRegistry;
 import com.carrotguy69.cxyz.models.config.shorthand.Shorthand;
 import org.bukkit.configuration.ConfigurationSection;
@@ -66,14 +65,14 @@ public class Constants {
         thisSecret = yaml.getString("this-server.secret");
 
         apiIdentifier = (String) yaml.get("api.identifier");
-        apiEndpoint = (String) yaml.get("api.endpoint");
+        apiBase = (String) yaml.get("api.base");
         apiSecret = (String) yaml.get("api.secret");
 
         // Will update to the environment variable value if present
         thisServer = processIfENV(thisServer);
         thisSecret = processIfENV(thisSecret);
         apiIdentifier = processIfENV(apiIdentifier);
-        apiEndpoint = processIfENV(apiEndpoint);
+        apiBase = processIfENV(apiBase);
         apiSecret = processIfENV(apiSecret);
 
         String httpPortString = yaml.getString("http-port", "59152");

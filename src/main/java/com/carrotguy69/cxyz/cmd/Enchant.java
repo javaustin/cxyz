@@ -107,8 +107,8 @@ public class Enchant implements CommandExecutor {
         }
 
         commonMap.put("level", level);
-        commonMap.put("enchant", enchant.getKeyOrThrow().getKey());
-        commonMap.put("enchantment", enchant.getKeyOrThrow().getKey());
+        commonMap.put("enchant", enchant.getKey().getKey());
+        commonMap.put("enchantment", enchant.getKey().getKey());
 
         try {
             is.addUnsafeEnchantment(enchant, level);

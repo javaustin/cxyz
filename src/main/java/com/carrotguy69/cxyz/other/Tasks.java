@@ -2,7 +2,6 @@ package com.carrotguy69.cxyz.other;
 
 import com.carrotguy69.cxyz.http.Request;
 import com.carrotguy69.cxyz.messages.MessageKey;
-import com.carrotguy69.cxyz.messages.MessageUtils;
 import com.carrotguy69.cxyz.messages.utils.MapFormatters;
 import com.carrotguy69.cxyz.messages.utils.MessageGrabber;
 import com.carrotguy69.cxyz.models.config.Announcement;
@@ -169,7 +168,7 @@ public class Tasks {
     }
 
     public static void punishmentSeq() {
-        Request.getRequest(apiEndpoint + "/seq/punishments").thenAccept(result -> {
+        Request.getRequest(apiBase + "/seq/punishments").thenAccept(result -> {
             if (result.statusCode != 200)
                 return;
 
@@ -187,12 +186,15 @@ public class Tasks {
     }
 
     public static void serverListQuery() {
-        Request.getRequest(apiEndpoint + "/servers").thenAccept(result -> {
+        Request.getRequest(apiBase + "/servers").thenAccept(result -> {
             if (result.statusCode != 200)
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                servers = (List<String>) JsonConverters.toMap(result.responseBody).get("servers");
+                Object rawServers = JsonConverters.toMap(result.responseBody).get("servers");
+                if (rawServers instanceof List<?> serverList) {
+                    servers = serverList.stream().map(String::valueOf).toList();
+                }
             });
 
         });

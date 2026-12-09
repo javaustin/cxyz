@@ -16,8 +16,8 @@ public class LocalOnlinePlayer implements TabCompleter {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String s, @NotNull String[] args) {
-    //      Returns options for the first argument in a given command.
-    //      The options must be visible to that given player. So they must be online and unvanished OR vanished and under the senders rank hierarchy.
+    //  Returns options for the first argument in a given command.
+    //  The options must be visible to that given player. So they must be online and unvanished OR vanished and under the senders rank hierarchy.
         Player p;
         NetworkPlayer np = null;
 

@@ -107,7 +107,7 @@ public class Message {
 
         Request req = new Request(
                 RequestType.POST,
-                apiEndpoint + "/message/delete",
+                apiBase + "/message/delete",
                 gson.toJson(body)
         );
 
@@ -133,7 +133,7 @@ public class Message {
     }
 
     public void submit() {
-        Request.postRequest(apiEndpoint + "/message/submit", gson.toJson(this));
+        Request.postRequest(apiBase + "/message/submit", gson.toJson(this));
     }
 
     public UUID getSenderUUID() {
