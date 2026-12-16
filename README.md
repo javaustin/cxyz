@@ -8,10 +8,8 @@ data on a preconfigured [backend database](https://github.com/javaustin/cxyzAPI)
 
 ---
 
-## Important Notes
-- This project depends on the [cxyzAPI](https://github.com/javaustin/cxyzAPI) for its API and database solution.
-- **NO** generative AI was used to write or modify any code in this project.
-
+## Notice
+- This project depends on the [cxyzAPI](https://github.com/javaustin/cxyzAPI) for its API and database solution. It is **not** a standalone Minecraft server plugin!
 
 ---
 
