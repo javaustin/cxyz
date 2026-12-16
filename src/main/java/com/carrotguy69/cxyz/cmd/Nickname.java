@@ -1,5 +1,8 @@
 package com.carrotguy69.cxyz.cmd;
 
+import com.carrotguy69.cxyz.events.custom.NicknameUpdateEvent;
+import com.carrotguy69.cxyz.events.custom.service.EventService;
+import com.destroystokyo.paper.profile.PlayerProfile;
 import com.carrotguy69.cxyz.messages.MessageKey;
 import com.carrotguy69.cxyz.messages.MessageUtils;
 import com.carrotguy69.cxyz.messages.utils.MapFormatters;
@@ -57,15 +60,22 @@ public class Nickname implements CommandExecutor {
         NetworkPlayer np = NetworkPlayer.resolvePlayer(player.getUniqueId());
 
         String nickname = args[0];
+        String previous = np.getNickname();
 
         if (nickname.equalsIgnoreCase("reset")) {
+
+
             np.setNickname("");
 
+            applyProfileName(player);
             np.updateDisplayNames();
 
             np.sync();
 
+            EventService.dispatch(new NicknameUpdateEvent(np, previous));
+
             MessageUtils.sendParsedMessage(player, MessageKey.NICKNAME_RESET, MapFormatters.playerFormatter(np));
+
             return true;
         }
 
@@ -86,14 +96,34 @@ public class Nickname implements CommandExecutor {
             return true;
         }
 
+
         np.setNickname(args[0]);
 
-        np.getPlayer().setDisplayName(np.getTopRank().getColor() + args[0]);
-        np.getPlayer().setPlayerListName(np.getDisplayName());
+        applyProfileName(player);
+        np.updateDisplayNames();
+        // comment in favor of updateDisplayNames()
+//        np.getPlayer().setDisplayName(np.getTopRank().getColor() + args[0]);
+//        np.getPlayer().setPlayerListName(np.getDisplayName());
         np.sync();
 
+        EventService.dispatch(new NicknameUpdateEvent(np, previous));
         MessageUtils.sendParsedMessage(player, MessageKey.NICKNAME_SET, MapFormatters.playerFormatter(np));
 
         return true;
+    }
+
+    /**
+     * Changes the profile name while retaining the player's real UUID and all
+     * existing profile properties, such as the current skin.
+     */
+    public static void applyProfileName(Player player) {
+        NetworkPlayer networkPlayer = NetworkPlayer.resolvePlayer(player.getUniqueId());
+        String name = networkPlayer.getNickname() == null || networkPlayer.getNickname().isBlank()
+                ? player.getName()
+                : networkPlayer.getNickname();
+
+        PlayerProfile profile = player.getPlayerProfile();
+        profile.setName(name);
+        Skin.applyProfile(player, profile);
     }
 }

@@ -28,13 +28,13 @@
 #
 # The identifier and secret values must match the corresponding server/API credentials.
 this-server:
-  identifier: "ENV:SERVER_IDENTIFIER"
-  secret: "ENV:SERVER_SECRET"
+  identifier: "EXAMPLE_SERVER"
+  secret: "EXAMPLE_SECRET"
 
 api:
-  identifier: "ENV:API_IDENTIFIER"
-  base: "ENV:API_BASE"
-  secret: "ENV:API_SECRET"
+  identifier: "API"
+  base: "https://api.example.com"
+  secret: "API_SECRET"
 
 
 # ============================================================
@@ -48,7 +48,7 @@ api:
 #   http-port              - Local TCP port used by the plugin's HTTP listener. The port must be available and reachable by the backend API.
 #                            On managed hosts, you may need to create a port allocation.
 request-timeout-millis: 5000
-http-port: 59152
+http-port: 59152 # CHANGE ME
 
 
 # ============================================================

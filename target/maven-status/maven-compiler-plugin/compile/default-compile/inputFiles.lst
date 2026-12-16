@@ -152,6 +152,7 @@ C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\cosmet
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\punishment\Mute.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\ignore\Ignore.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\models\config\shorthand\interfaces\ShorthandTabCompleter.java
+C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\events\custom\NicknameUpdateEvent.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\tabCompleters\CoinsXPLevel.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\cmd\channel\ChannelUnlock.java
 C:\Users\Austin\Documents\dev\cxyz\src\main\java\com\carrotguy69\cxyz\events\custom\LeaveEvent.java

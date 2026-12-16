@@ -64,6 +64,7 @@ public class OnlinePlayer implements TabCompleter {
                 continue;
 
             if (!(sender instanceof Player) || np == null) {
+                // console is entitled to see all usernames
                 visibleUsernames.add(user.getDisplayName());
                 if (!user.getDisplayName().equalsIgnoreCase(user.getUsername()))
                     visibleUsernames.add(user.getUsername());
@@ -72,8 +73,10 @@ public class OnlinePlayer implements TabCompleter {
             else {
                 if (user.isVisibleTo(np)) {
                     visibleUsernames.add(user.getDisplayName());
-                    if (!user.getDisplayName().equalsIgnoreCase(user.getUsername()))
-                        visibleUsernames.add(user.getUsername());
+
+                    // comment in favor of nickname disguises
+//                    if (!user.getDisplayName().equalsIgnoreCase(user.getUsername()))
+//                        visibleUsernames.add(user.getUsername());
                 }
             }
         }

@@ -26,6 +26,7 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -62,6 +63,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -132,7 +134,8 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static Map<UUID, PlayerProfile> originalPlayerProfiles = new HashMap<>();
 
     // A class for storing textures for the cachedSkins hashmap. Contains the case-correct username and textures
-    public record CachedPlayerProfile(String trueUsername, PlayerTextures textures) {}
+    public record CachedPlayerProfile(String trueUsername, PlayerTextures textures,
+                                      Set<ProfileProperty> properties) {}
 
     public static int punishmentSeq = 0;
     public static int partyInvitesExpireAfter;
@@ -159,7 +162,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
 
     public static List<Integer> taskIDs = new ArrayList<>(); // Any task that uses a timer must be able to be canceled on disable.
 
-    public static Gson gson = new GsonBuilder().disableHtmlEscaping().create();
+    public static Gson gson = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
 
     public static Map<String, Boolean> initializedMap = new HashMap<>();
 

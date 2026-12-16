@@ -1,6 +1,7 @@
 package com.carrotguy69.cxyz.models.db;
 
 import com.carrotguy69.cxyz.CXYZ;
+import com.carrotguy69.cxyz.cmd.Skin;
 import com.carrotguy69.cxyz.cmd.level._LevelExecutor;
 import com.carrotguy69.cxyz.events.custom.LevelUpEvent;
 import com.carrotguy69.cxyz.events.custom.service.EventService;
@@ -17,6 +18,8 @@ import com.carrotguy69.cxyz.models.config.cosmetics.Cosmetic;
 import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.utils.JsonConverters;
 import com.carrotguy69.cxyz.utils.TimeUtils;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -53,6 +56,7 @@ public class NetworkPlayer {
     private String uuid;
     private String username;
     private String nickname;
+    private String skin_name;
     private String server;
     private String chat_tag;
     private String last_ip;
@@ -112,6 +116,7 @@ public class NetworkPlayer {
         this.uuid = p.getUniqueId().toString();
         this.username = p.getName();
         this.nickname = "";
+        this.setSkinName(null);
         this.ranks = "[\"" + defaultRank.getName() + "\"]";
         this.server = thisServer;
         this.online = p.isOnline() ? 1 : 0;
@@ -207,6 +212,7 @@ public class NetworkPlayer {
                 "uuid=" + getUUID() +
                 ", username='" + getUsername() + '\'' +
                 ", nickname='" + getNickname() + '\'' +
+                ", skin_name='" + getSkinName() + '\'' +
                 ", server=" + getServer() +
                 ", online=" + isOnline() +
                 ", firstJoin=" + getFirstJoin() +
@@ -314,6 +320,14 @@ public class NetworkPlayer {
         if (!nickname.isBlank()) {
             usernames.add(nickname);
         }
+    }
+
+    public String getSkinName() {
+        return skin_name;
+    }
+
+    public void setSkinName(String skin_name) {
+        this.skin_name = skin_name;
     }
 
     public String getDisplayName() {

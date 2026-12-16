@@ -14,10 +14,12 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public class Skin implements CommandExecutor {
 
@@ -54,10 +56,18 @@ public class Skin implements CommandExecutor {
                 return true;
             }
 
+            NetworkPlayer np = NetworkPlayer.resolvePlayer(((Player) sender).getUniqueId());
+
+            np.setSkinName(reset ? null : args[0]);
+
             if (reset || args[0].equalsIgnoreCase(((Player) sender).getName()))
                 resetSkin(sender, (Player) sender);
             else
-                equipSkin(sender, (Player) sender, args[0]);
+                equipSkin(sender, (Player) sender);
+
+            // Save the new skin_name set by the Skin functions
+            np.sync();
+
             return true;
         }
 
@@ -75,15 +85,29 @@ public class Skin implements CommandExecutor {
             return true;
         }
 
+        targetNP.setSkinName(reset ? null : args[0]);
+
         if (reset || args[0].equalsIgnoreCase(targetNP.getPlayer().getName()))
             resetSkin(sender, targetNP.getPlayer());
         else
-            equipSkin(sender, targetNP.getPlayer(), args[0]);
+            equipSkin(sender, targetNP.getPlayer());
+
+        // Save the new skin_name set by the Skin functions
+        targetNP.sync();
 
         return true;
     }
 
-    private static void equipSkin(CommandSender sender, Player target, String skinOwnerName) throws IllegalArgumentException {
+    public static void equipSkin(@Nullable CommandSender sender, @NotNull Player target) throws IllegalArgumentException {
+
+        NetworkPlayer np = NetworkPlayer.resolvePlayer(target.getUniqueId());
+        String skinOwnerName = np.getSkinName();
+
+        if (skinOwnerName == null || skinOwnerName.isBlank()) {
+            resetSkin(sender, target);
+            return;
+        }
+
         CXYZ.originalPlayerProfiles.putIfAbsent(target.getUniqueId(), target.getPlayerProfile().clone());
 
         String cacheKey = skinOwnerName.toLowerCase(Locale.ROOT);
@@ -92,10 +116,14 @@ public class Skin implements CommandExecutor {
 
             PlayerProfile playerProfile = target.getPlayerProfile();
             playerProfile.setTextures(cachedProfile.textures());
-            target.setPlayerProfile(playerProfile);
+            playerProfile.setProperties(cachedProfile.properties());
+            applyProfile(target, playerProfile);
 
             Map<String, Object> commonMap = new HashMap<>(Map.of("skin-owner-name", cachedProfile.trueUsername()));
             commonMap.putAll(MapFormatters.playerFormatter(NetworkPlayer.resolvePlayer(target.getUniqueId())));
+
+            if (sender == null)
+                return;
 
             if (sender == target)
                 MessageUtils.sendParsedMessage(sender, MessageKey.SKIN_APPLIED_SELF, commonMap);
@@ -119,7 +147,8 @@ public class Skin implements CommandExecutor {
 
             PlayerProfile playerProfile = target.getPlayerProfile();
             playerProfile.setTextures(resolvedProfile.getTextures());
-            target.setPlayerProfile(playerProfile);
+            playerProfile.setProperties(resolvedProfile.getProperties());
+            applyProfile(target, playerProfile);
 
             String finalSkinOwnerName = skinOwnerName;
 
@@ -136,7 +165,8 @@ public class Skin implements CommandExecutor {
                 MessageUtils.sendParsedMessage(sender, MessageKey.SKIN_APPLIED, commonMap);
 
             CXYZ.cachedSkins.put(finalSkinOwnerName.toLowerCase(Locale.ROOT),
-                    new CXYZ.CachedPlayerProfile(finalSkinOwnerName, resolvedProfile.getTextures()));
+                    new CXYZ.CachedPlayerProfile(finalSkinOwnerName, resolvedProfile.getTextures(),
+                            Set.copyOf(resolvedProfile.getProperties())));
 
         }, runnable -> Bukkit.getScheduler().runTask(CXYZ.plugin, runnable))
                 .exceptionally(ex -> {
@@ -146,34 +176,58 @@ public class Skin implements CommandExecutor {
         ;
     }
 
-    private static void resetSkin(CommandSender sender, Player target) {
+    private static void resetSkin(@Nullable CommandSender sender, @NotNull Player target) {
         org.bukkit.profile.PlayerProfile originalProfile = CXYZ.originalPlayerProfiles.get(target.getUniqueId());
 
         if (originalProfile != null) {
             applyResetProfile(sender, target, originalProfile.clone());
-            return;
         }
 
-        // If the player was already using a skin before this plugin saw them, resolve
-        // their normal profile from Mojang before applying the reset.
-        PlayerProfile requestedProfile = Bukkit.createProfile(target.getUniqueId(), target.getName());
-        requestedProfile.update().thenAcceptAsync(resolvedProfile -> {
-            CXYZ.originalPlayerProfiles.put(target.getUniqueId(), resolvedProfile.clone());
-            applyResetProfile(sender, target, resolvedProfile);
-        }, runnable -> Bukkit.getScheduler().runTask(CXYZ.plugin, runnable))
-                .exceptionally(ex -> {
-                    MessageUtils.sendParsedMessage(sender, MessageKey.COMMAND_UNEXPECTED_FAILURE, Map.of());
-                    return null;
-                });
+        else {// If the player was already using a skin before this plugin saw them, resolve
+            // their normal profile from Mojang before applying the reset.
+            PlayerProfile requestedProfile = Bukkit.createProfile(target.getUniqueId(), target.getName());
+            requestedProfile.update().thenAcceptAsync(resolvedProfile -> {
+                        CXYZ.originalPlayerProfiles.put(target.getUniqueId(), resolvedProfile.clone());
+                        applyResetProfile(sender, target, resolvedProfile);
+                    }, runnable -> Bukkit.getScheduler().runTask(CXYZ.plugin, runnable))
+                    .exceptionally(ex -> {
+                        MessageUtils.sendParsedMessage(sender, MessageKey.COMMAND_UNEXPECTED_FAILURE, Map.of());
+                        return null;
+                    });
+        }
+
+
     }
 
-    private static void applyResetProfile(CommandSender sender, Player target, org.bukkit.profile.PlayerProfile profile) {
+    private static void applyResetProfile(@Nullable CommandSender sender, @NotNull Player target, org.bukkit.profile.PlayerProfile profile) {
         if (!target.isOnline())
             return;
 
-        PlayerProfile targetProfile = Bukkit.createProfile(profile.getUniqueId(), profile.getName());
+        // Preserve a nickname if the skin is reset after /nick was applied.
+        PlayerProfile targetProfile = Bukkit.createProfile(profile.getUniqueId(), target.getPlayerProfile().getName());
         targetProfile.setTextures(profile.getTextures());
-        target.setPlayerProfile(targetProfile);
+        applyProfile(target, targetProfile);
         MessageUtils.sendParsedMessage(sender, MessageKey.SKIN_RESET, Map.of());
+    }
+
+
+
+    // todo: comment out
+    /**
+     * Re-register the profile with every client currently tracking the player.
+     * setPlayerProfile handles this on Paper, while the hide/show fallback also
+     * refreshes clients that have cached the old player-info skin properties.
+     */
+    public static void applyProfile(Player target, PlayerProfile profile) {
+        target.setPlayerProfile(profile);
+
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            if (viewer.equals(target) || !viewer.canSee(target)) {
+                continue;
+            }
+
+            viewer.hidePlayer(CXYZ.plugin, target);
+            viewer.showPlayer(CXYZ.plugin, target);
+        }
     }
 }

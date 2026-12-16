@@ -1,6 +1,8 @@
 package com.carrotguy69.cxyz.events.bukkit;
 
 import com.carrotguy69.cxyz.CXYZ;
+import com.carrotguy69.cxyz.cmd.Nickname;
+import com.carrotguy69.cxyz.cmd.Skin;
 import com.carrotguy69.cxyz.cmd.Vanish;
 import com.carrotguy69.cxyz.events.custom.service.EventService;
 import com.carrotguy69.cxyz.messages.MessageKey;
@@ -75,6 +77,12 @@ public class JoinEvent {
 
         // in case there is a chat tag or rank thing
         np.updateDisplayNames();
+
+        // Restore the actual profile name after reconnecting. The NetworkPlayer
+        // username remains the real account identity used by network sync.
+        Nickname.applyProfileName(p);
+
+        Skin.equipSkin(null, p);
 
 
         com.carrotguy69.cxyz.events.custom.JoinEvent customJoinEvent = new com.carrotguy69.cxyz.events.custom.JoinEvent(np);
