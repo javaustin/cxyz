@@ -113,7 +113,7 @@ debugger:
 #
 # [!] A default rank is required and denoted by "default". If one is not provided in config this plugin will make one for you.
 #
-# [!] Ranks are individual and do not stack.
+# [!] Ranks do stack.
 ranks:
 
   default:
