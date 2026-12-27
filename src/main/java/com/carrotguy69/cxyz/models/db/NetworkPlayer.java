@@ -1,7 +1,6 @@
 package com.carrotguy69.cxyz.models.db;
 
 import com.carrotguy69.cxyz.CXYZ;
-import com.carrotguy69.cxyz.cmd.Skin;
 import com.carrotguy69.cxyz.cmd.level._LevelExecutor;
 import com.carrotguy69.cxyz.events.custom.LevelUpEvent;
 import com.carrotguy69.cxyz.events.custom.service.EventService;
@@ -18,8 +17,6 @@ import com.carrotguy69.cxyz.models.config.cosmetics.Cosmetic;
 import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.utils.JsonConverters;
 import com.carrotguy69.cxyz.utils.TimeUtils;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -51,7 +48,7 @@ import static com.carrotguy69.cxyz.messages.MessageUtils.formatPlaceholders;
 import static com.carrotguy69.cxyz.models.config.PlayerRank.getRankByName;
 
 public class NetworkPlayer {
-    // To support GSON casting from String directly to this class, the variable types need to appear exactly as they are in the JSON string. (And by extension the database table itself)
+    // To support GSON casting from String directly to this class, the variable names and types must be exactly the same as the database table.
 
     private String uuid;
     private String username;
@@ -72,6 +69,7 @@ public class NetworkPlayer {
     private int vanish;
 
     private long first_join;
+    private int join_position;
     private long last_join;
     private long last_online;
     private long playtime;
@@ -121,6 +119,7 @@ public class NetworkPlayer {
         this.server = thisServer;
         this.online = p.isOnline() ? 1 : 0;
         this.first_join = TimeUtils.unixTimeNow();
+        this.join_position = 0; // It's important not to be wrong. Since we're unsure of this value until the API confirms it, we leave it to 0.
         this.last_join = TimeUtils.unixTimeNow();
         this.last_online = TimeUtils.unixTimeNow();
         this.last_ip = p.getAddress() != null ? p.getAddress().getAddress().getHostAddress() : null;
@@ -980,7 +979,9 @@ public class NetworkPlayer {
             this.getPlayer().setPlayerListName(f(formatPlaceholders(CXYZ.playerDefaultListName, MapFormatters.playerFormatter(this))));
     }
 
-
+    public int getJoinPosition() {
+        return join_position;
+    }
 
 
 }

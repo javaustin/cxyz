@@ -134,7 +134,7 @@ public class Warn implements CommandExecutor {
         long duration = (configYaml.getLong("punishments.defaults.durations.effective-until.warn", -1));
         long expireDuration = (configYaml.getLong("punishments.defaults.durations.expire.warn", -1));
 
-        punishment.setID(Punishment.generateID());
+        punishment.setID(Punishment.guessNextID());
 
         punishment.setUUID(player.getUUID().toString());
         punishment.setTargetUsername(player.getUsername());
@@ -147,7 +147,7 @@ public class Warn implements CommandExecutor {
         punishment.setReason(reason);
         punishment.setEnforced(true);
 
-        punishment.create();
+        punishment.set();
 
         punishmentIDMap.put(punishment.getID(), punishment);
 

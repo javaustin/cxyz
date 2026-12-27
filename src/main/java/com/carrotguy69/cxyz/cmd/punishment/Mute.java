@@ -180,7 +180,7 @@ public class Mute implements CommandExecutor {
 
         long expireDuration = (configYaml.getLong("punishments.defaults.durations.expire.mute", -1));
 
-        punishment.setID(Punishment.generateID());
+        punishment.setID(Punishment.guessNextID());
 
         punishment.setUUID(player.getUUID().toString());
         punishment.setTargetUsername(player.getUsername());
@@ -194,7 +194,7 @@ public class Mute implements CommandExecutor {
         punishment.setEnforced(true);
         punishment.setSilent(silent);
 
-        punishment.create();
+        punishment.set();
 
         punishmentIDMap.put(punishment.getID(), punishment);
 

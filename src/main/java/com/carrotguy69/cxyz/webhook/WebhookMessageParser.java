@@ -1,7 +1,6 @@
 package com.carrotguy69.cxyz.webhook;
 
 import com.carrotguy69.cxyz.messages.MessageUtils;
-import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.utils.ObjectUtils;
 import org.bukkit.configuration.ConfigurationSection;
 

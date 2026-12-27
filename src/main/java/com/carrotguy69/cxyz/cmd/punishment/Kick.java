@@ -140,7 +140,7 @@ public class Kick implements CommandExecutor {
         long duration = (configYaml.getLong("punishments.defaults.durations.effective-until.kick", -1));
         long expireDuration = (configYaml.getLong("punishments.defaults.durations.expire.kick", -1));
 
-        punishment.setID(Punishment.generateID());
+        punishment.setID(Punishment.guessNextID());
 
         punishment.setUUID(player.getUUID().toString());
         punishment.setTargetUsername(player.getUsername());
@@ -154,7 +154,7 @@ public class Kick implements CommandExecutor {
         punishment.setEnforced(true);
         punishment.setSilent(silent);
 
-        punishment.create();
+        punishment.set();
 
         punishmentIDMap.put(punishment.getID(), punishment);
 

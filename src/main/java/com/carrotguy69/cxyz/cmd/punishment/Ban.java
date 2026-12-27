@@ -176,13 +176,17 @@ public class Ban implements CommandExecutor {
         Punishment punishment = new Punishment();
 
 
-        // We are 99% sure that our ID is correct. In the case that it isn't, it is corrected by the backend.
-        // When a player joins again or a mod looks up the punishment after the original event, the message is generated with the updated value.
         long issuedTimestamp = TimeUtils.unixTimeNow();
 
         long expireDuration = (configYaml.getLong("punishments.defaults.durations.expire.ban", -1));
 
-        punishment.setID(Punishment.generateID());
+        // todo: for all punishment routes; remove the guesstimate and set the ID to 0 as default.
+        //       the punishment message and actions should wait till we receive an accurate ID
+        //       (1 second max until we guesstimate the id and continue)
+        //       when calling punishment.set(), use its completable future return value to find the corrected punishment record..
+        //       .. then execute the flow
+
+        punishment.setID(Punishment.guessNextID());
 
         punishment.setUUID(player.getUUID().toString());
         punishment.setTargetUsername(player.getUsername());
@@ -196,10 +200,9 @@ public class Ban implements CommandExecutor {
         punishment.setEnforced(true);
         punishment.setSilent(silent);
 
-        punishment.create();
+        punishment.set(); // todo: use the completable future return value, and wait for the corrected record (or 1s max). then continue
 
-
-        punishmentIDMap.put(punishment.getID(), punishment);
+        punishmentIDMap.put(punishment.getID(), punishment); // todo: think about this carefully
 
         enforceBan(sender, punishment, true);
     }

@@ -110,7 +110,6 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static List<Shorthand> shorthandCommands = new ArrayList<>();
     public static List<BaseChannel> channels = new ArrayList<>();
     public static List<Cosmetic> cosmetics = new ArrayList<>();
-    public static List<String> servers = new ArrayList<>();
     public static List<PlayerRank> ranks = new ArrayList<>();
     public static List<ChatFilterRule> chatFilterRules = new ArrayList<>();
     public static List<Announcement> announcements = new ArrayList<>();
@@ -129,7 +128,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static Map<UUID, Long> lastCommand = new ConcurrentHashMap<>();
     public static Map<UUID, Map<String, Long>> lastCommandByLine = new ConcurrentHashMap<>();
 
-    // Stores by lowercase username (not case-correct), and contains an object with the correct username and textures
+    // Stores by lowercase username (not case-correct), and contains an object with the case-correct username and textures
     public static Map<String, CachedPlayerProfile> cachedSkins = new HashMap<>();
     public static Map<UUID, PlayerProfile> originalPlayerProfiles = new HashMap<>();
 
@@ -137,7 +136,8 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public record CachedPlayerProfile(String trueUsername, PlayerTextures textures,
                                       Set<ProfileProperty> properties) {}
 
-    public static int punishmentSeq = 0;
+    public static int punishmentLastID = 0;
+    public static int globalMaxJoinPosition = 0;
     public static int partyInvitesExpireAfter;
     public static int partyAutoKickAfter;
 

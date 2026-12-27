@@ -77,7 +77,7 @@ public class Party implements TabCompleter {
                 case "delete":
                 case "list":
                 case "private":
-                case "public":
+                case "public", "warp":
                     return List.of();
 
 
@@ -138,22 +138,6 @@ public class Party implements TabCompleter {
                                 results.add(partyPlayer.getDisplayName());
                             }
                         }
-                    }
-
-                    results.sort(String.CASE_INSENSITIVE_ORDER);
-                    return results;
-
-
-                case "warp":
-                    if (!com.carrotguy69.cxyz.models.db.Party.isPartyOwner(np.getUUID())) {
-                        return List.of();
-                    }
-
-                    for (String server : servers) {
-                        if (server.toLowerCase().startsWith(args[1].toLowerCase())) {
-                            results.add(server);
-                        }
-
                     }
 
                     results.sort(String.CASE_INSENSITIVE_ORDER);

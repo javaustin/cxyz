@@ -1,11 +1,7 @@
 package com.carrotguy69.cxyz.http;
 
-import com.carrotguy69.cxyz.CXYZ;
 import com.carrotguy69.cxyz.cmd.punishment.Ban;
 import com.carrotguy69.cxyz.cmd.punishment.Kick;
-import com.carrotguy69.cxyz.messages.MessageKey;
-import com.carrotguy69.cxyz.messages.MessageUtils;
-import com.carrotguy69.cxyz.messages.utils.MapFormatters;
 import com.carrotguy69.cxyz.models.db.FriendRequest;
 import com.carrotguy69.cxyz.models.db.GameStat;
 import com.carrotguy69.cxyz.models.db.Message;
@@ -20,24 +16,26 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import com.google.gson.annotations.SerializedName;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static com.carrotguy69.cxyz.CXYZ.friendRequests;
+import static com.carrotguy69.cxyz.CXYZ.globalMaxJoinPosition;
 import static com.carrotguy69.cxyz.CXYZ.gson;
 import static com.carrotguy69.cxyz.CXYZ.messageMap;
 import static com.carrotguy69.cxyz.CXYZ.parties;
 import static com.carrotguy69.cxyz.CXYZ.partyInvites;
 import static com.carrotguy69.cxyz.CXYZ.plugin;
 import static com.carrotguy69.cxyz.CXYZ.punishmentIDMap;
+import static com.carrotguy69.cxyz.CXYZ.punishmentLastID;
 import static com.carrotguy69.cxyz.CXYZ.statUUIDMap;
 import static com.carrotguy69.cxyz.CXYZ.usernames;
 import static com.carrotguy69.cxyz.CXYZ.users;
@@ -178,7 +176,6 @@ public class ShipmentDelivery {
                 updateCachedNames(current, np);
 
                 ShipmentDelivery.copyTo(np, current);
-
             }
 
             else {
@@ -187,6 +184,11 @@ public class ShipmentDelivery {
 
                 updateCachedNames(null, np);
             }
+
+            // For any delivery we are going to see if the max join position integer needs to be updated
+
+            if (np.getJoinPosition() > globalMaxJoinPosition)
+                globalMaxJoinPosition = np.getJoinPosition() + 1;
         }
 
     }
@@ -371,7 +373,9 @@ public class ShipmentDelivery {
         punishmentIDMap.clear();
         punishmentIDMap.putAll(tempMap2);
 
-        Tasks.punishmentSeq();
+        Tasks.getPunishmentLastID();
+
+        punishmentLastID = punishmentIDMap.keySet().stream().max(Long::compareTo).orElseThrow().intValue();
 
         Logger.info("✅ Punishment table shipment received!");
     }
@@ -423,7 +427,7 @@ public class ShipmentDelivery {
                 enforcePunishment(punishment);
             }}.runTask(plugin);
 
-            Tasks.punishmentSeq();
+            Tasks.getPunishmentLastID();
         }
 
     }

@@ -103,7 +103,7 @@ public class PartyWarp implements CommandExecutor {
         owner.warp(destinationServer);
 
 
-        Set<String> unArrived = new HashSet<>(party.getPlayers()); // Sounds like an Asian TikTok influencer
+        Set<String> unArrived = new HashSet<>(party.getPlayers());
         unArrived.add(owner.getUUID().toString());
 
         String finalDestinationServer = destinationServer;

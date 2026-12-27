@@ -161,44 +161,39 @@ public class Tasks {
         }}.runTaskTimer(plugin, 0, 30 * 20L);
     }
 
-    public static void runPunishmentSeq() {
+    public static void runGetLastPunishmentID() {
         new BukkitRunnable() { public void run() {
-           punishmentSeq();
+           getPunishmentLastID();
         }}.runTaskTimer(plugin, 0, 60 * 20L);
     }
 
-    public static void punishmentSeq() {
-        Request.getRequest(apiBase + "/seq/punishments").thenAccept(result -> {
+    public static void getPunishmentLastID() {
+        Request.getRequest(apiBase + "/punishment/get_last_id").thenAccept(result -> {
             if (result.statusCode != 200)
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                punishmentSeq = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("seq"));
+                punishmentLastID = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("id"));
             });
 
         });
     }
 
-    public static void runServerListQuery() {
+    public static void runGetMaxJoinPos() {
         new BukkitRunnable() { public void run() {
-            serverListQuery();
-        }}.runTaskTimer(plugin, 600, 60 * 20L);
+            getMaxJoinPos();
+        }}.runTaskTimer(plugin, 0, 60 * 20L);
     }
 
-    public static void serverListQuery() {
-        Request.getRequest(apiBase + "/servers").thenAccept(result -> {
+    public static void getMaxJoinPos() {
+        Request.getRequest(apiBase + "/user/get_max_join_position").thenAccept(result -> {
             if (result.statusCode != 200)
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                Object rawServers = JsonConverters.toMap(result.responseBody).get("servers");
-                if (rawServers instanceof List<?> serverList) {
-                    servers = serverList.stream().map(String::valueOf).toList();
-                }
+                globalMaxJoinPosition = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("join_position"));
             });
 
         });
-
     }
-
 }

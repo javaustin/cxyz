@@ -92,7 +92,7 @@ import static com.carrotguy69.cxyz.CXYZ.httpPort;
 import static com.carrotguy69.cxyz.other.Tasks.clearPartyInvites;
 import static com.carrotguy69.cxyz.other.Tasks.deleteOfflineParties;
 import static com.carrotguy69.cxyz.other.Tasks.fixOnlinePlayers;
-import static com.carrotguy69.cxyz.other.Tasks.runPunishmentSeq;
+import static com.carrotguy69.cxyz.other.Tasks.runGetLastPunishmentID;
 import static com.carrotguy69.cxyz.other.Tasks.updateLastOnlineValues;
 
 public class Startup {
@@ -283,7 +283,7 @@ public class Startup {
         fixOnlinePlayers();
         updateLastOnlineValues();
         deleteOfflineParties();
-        runPunishmentSeq();
+        runGetLastPunishmentID();
     }
 
     public static void requestCacheShipments() {
