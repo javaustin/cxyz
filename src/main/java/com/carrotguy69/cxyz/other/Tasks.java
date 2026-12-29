@@ -35,7 +35,7 @@ public class Tasks {
                 NetworkPlayer np = NetworkPlayer.resolvePlayer(p.getUniqueId());
 
                 if (!np.isOnline() && p.isOnline()) {
-                    Logger.warning(String.format("NetworkPlayer %s is offline but their Player is really online!", np.getUsername()));
+                    Logger.warning(String.format("NetworkPlayer %s appears offline but is actually online", np.getUsername()));
                     np.setOnline(true);
                     np.sync();
                 }
@@ -173,7 +173,7 @@ public class Tasks {
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                punishmentLastID = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("id"));
+                punishmentLastID = (int) JsonConverters.toMap(result.responseBody).get("id");
             });
 
         });
@@ -191,7 +191,7 @@ public class Tasks {
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                globalMaxJoinPosition = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("join_position"));
+                globalMaxJoinPosition = (int) JsonConverters.toMap(result.responseBody).get("join_position");
             });
 
         });

@@ -93,6 +93,7 @@ import static com.carrotguy69.cxyz.other.Tasks.clearPartyInvites;
 import static com.carrotguy69.cxyz.other.Tasks.deleteOfflineParties;
 import static com.carrotguy69.cxyz.other.Tasks.fixOnlinePlayers;
 import static com.carrotguy69.cxyz.other.Tasks.runGetLastPunishmentID;
+import static com.carrotguy69.cxyz.other.Tasks.runGetMaxJoinPos;
 import static com.carrotguy69.cxyz.other.Tasks.updateLastOnlineValues;
 
 public class Startup {
@@ -284,11 +285,10 @@ public class Startup {
         updateLastOnlineValues();
         deleteOfflineParties();
         runGetLastPunishmentID();
+        runGetMaxJoinPos();
     }
 
     public static void requestCacheShipments() {
-
-
         List<String> list = new ArrayList<>();
 
         for (Map.Entry<String, Boolean> entry : initializedMap.entrySet()) {

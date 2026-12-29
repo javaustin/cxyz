@@ -11,8 +11,12 @@ import com.carrotguy69.cxyz.messages.utils.MapFormatters;
 import com.carrotguy69.cxyz.messages.utils.MessageGrabber;
 import com.carrotguy69.cxyz.models.config.cosmetics.Cosmetic;
 import com.carrotguy69.cxyz.models.db.NetworkPlayer;
+import com.carrotguy69.cxyz.utils.JsonConverters;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
+
+import java.util.Map;
 
 import static com.carrotguy69.cxyz.CXYZ.enabledCosmeticTypes;
 import static com.carrotguy69.cxyz.CXYZ.f;
@@ -30,7 +34,26 @@ public class JoinEvent {
         np.updateWithPlayer(p);
 
         if (create) {
-            np.create();
+            np.create()
+                .thenAccept(res -> {
+                    Map<String, Object> responseJSON = JsonConverters.toMap(res.responseBody);
+
+                    Object userObject = responseJSON.get("user");
+
+                    if (userObject != null) {
+                        Map<String, Object> userJSON = (Map<String, Object>) userObject;
+
+                        int correctJoinPos = (int) userJSON.get("join_position");
+
+                        np.setJoinPosition(correctJoinPos);
+                    }
+                })
+                .whenComplete((_, error) -> {
+                    Bukkit.getScheduler().runTask(CXYZ.plugin, t -> {
+                        com.carrotguy69.cxyz.events.custom.JoinEvent customJoinEvent = new com.carrotguy69.cxyz.events.custom.JoinEvent(np);
+                        EventService.dispatch(customJoinEvent);
+                    });
+                });
         }
 
         else {
@@ -85,8 +108,14 @@ public class JoinEvent {
         Skin.equipSkin(null, p);
 
 
-        com.carrotguy69.cxyz.events.custom.JoinEvent customJoinEvent = new com.carrotguy69.cxyz.events.custom.JoinEvent(np);
-        EventService.dispatch(customJoinEvent);
+        if (!create) {
+            // Creating a user requires an async database response, so it dispatches the event asynchronously.
+            // This event should only dispatch after all the logic we need done is completely finished.
+            // We cannot dispatch our own event with a half-baked user object.
+
+            com.carrotguy69.cxyz.events.custom.JoinEvent customJoinEvent = new com.carrotguy69.cxyz.events.custom.JoinEvent(np);
+            EventService.dispatch(customJoinEvent);
+        }
     }
 
 }

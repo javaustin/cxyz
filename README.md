@@ -9,7 +9,7 @@ data on a preconfigured [backend database](https://github.com/javaustin/cxyzAPI)
 ---
 
 ## Notice
-- This project depends on the [cxyzAPI](https://github.com/javaustin/cxyzAPI) for its API and database solution. It is **not** a standalone Minecraft server plugin!
+- This project depends on the [cxyzAPI](https://github.com/javaustin/cxyzAPI) for its backend API. It is **not** a standalone Minecraft server plugin!
 
 ---
 
@@ -103,7 +103,7 @@ NetworkPlayer player = NetworkPlayer.getPlayerByUsername("Steve");
 // The setNickname method will only modify the local cached object, not the database object.
 player.setNickname("BigSteve");
 
-// This sync operation pushes the new object to the database. Now our database object matches the lastest cached version.
+// This sync operation pushes the updated object to the database. Now our database object matches the lastest cached version.
 player.sync(); 
 ```
 
@@ -119,10 +119,10 @@ public class NetworkPlayer {
 }
 ```
 
-The backend will then send a "user delivery" to all servers listed in its config.json.
+The backend will then send a "delivery" to all servers listed in its config.json.
 ```txt
-POST http://myminecraftserver.com/usersDelivery
-(post data): [ {"username" : "cerrot", "coins" : 40} ]
+POST http://myminecraftserver.com/delivery/users
+(post data): [ {"username" : "Steve", "nickname" : "BigSteve"} ]
 ```
 
 ---

@@ -14,24 +14,24 @@ import static com.carrotguy69.cxyz.CXYZ.*;
 
 public class PartyInvite {
 
-    // Don't set to final because of gson populating (i think)
+    // Don't set to final
     private String inviter;
     private String recipient;
-    private long expireTimestamp;
+    private long expire_timestamp;
 
 
     public PartyInvite(String inviter, String recipient, long expireTimestamp) {
         this.inviter = inviter;
         this.recipient = recipient;
-        this.expireTimestamp = expireTimestamp;
+        this.expire_timestamp = expireTimestamp;
     }
 
     public void delete() {
-        Request.postRequest(apiBase + "/partyInvite/delete", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/party_invite/delete", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expire_timestamp)));
     }
 
     public void create() {
-        Request.postRequest(apiBase + "/partyInvite/create", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/party_invite/create", gson.toJson(Map.of("inviter", inviter, "recipient", recipient, "expireTimestamp", expire_timestamp)));
     }
 
     public NetworkPlayer getInviter() {
@@ -51,7 +51,7 @@ public class PartyInvite {
     }
 
     public long getExpireTimestamp() {
-        return this.expireTimestamp;
+        return this.expire_timestamp;
     }
 
     public static PartyInvite getLastInvite(NetworkPlayer inviter, NetworkPlayer recipient) {
@@ -111,7 +111,7 @@ public class PartyInvite {
         return "PartyInvite{" +
                 "inviter='" + inviter + '\'' +
                 ", recipient='" + recipient + '\'' +
-                ", expireTimestamp=" + expireTimestamp +
+                ", expireTimestamp=" + expire_timestamp +
                 '}';
     }
 
@@ -127,7 +127,7 @@ public class PartyInvite {
 
         return Objects.equals(inviter, inv.inviter)
                 && Objects.equals(recipient, inv.recipient)
-                && expireTimestamp == inv.expireTimestamp;
+                && expire_timestamp == inv.expire_timestamp;
     }
 
 }

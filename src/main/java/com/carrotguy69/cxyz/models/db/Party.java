@@ -26,14 +26,14 @@ public class Party {
     // If private: A player has to be invited to join the party, and they will join using /p join.
     // So the only logic the public boolean will affect is the join command.
 
-    private String ownerUUID;
+    private String owner_uuid;
     private String players;
 
     @SerializedName("public")
     private int public_;
 
     public Party(String ownerUUID, String players, int public_) {
-        this.ownerUUID = ownerUUID;
+        this.owner_uuid = ownerUUID;
         this.players = players;
         this.public_ = public_;
     }
@@ -51,11 +51,11 @@ public class Party {
     }
 
     public UUID getOwnerUUID() {
-        return UUID.fromString(ownerUUID);
+        return UUID.fromString(owner_uuid);
     }
 
     public void setOwnerUUID(UUID uuid) {
-        this.ownerUUID = uuid.toString();
+        this.owner_uuid = uuid.toString();
     }
 
     public void addPlayer(UUID uuid) {
@@ -84,7 +84,7 @@ public class Party {
 
     @Override
     public String toString() {
-        return String.format("Party{ownerUUID=%s, players=%s, public=%b}", ownerUUID, players, isPublic());
+        return String.format("Party{ownerUUID=%s, players=%s, public=%b}", owner_uuid, players, isPublic());
     }
 
     @Override
@@ -98,7 +98,7 @@ public class Party {
         Party party = (Party) o;
 
         return
-                Objects.equals(ownerUUID, party.ownerUUID)
+                Objects.equals(owner_uuid, party.owner_uuid)
                 && Objects.equals(players, party.players)
                 && public_ == party.public_;
     }
@@ -133,20 +133,20 @@ public class Party {
 
     public void sync() {
         // For party transferring: do not change the owner UUID and sync. The database will not know which value to update. Delete the party and create a new one.
-        Request.postRequest(apiBase + "/party/sync", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
+        Request.postRequest(apiBase + "/party/sync", gson.toJson(Map.of("sender_uuid", this.owner_uuid, "players", this.players, "public", this.public_)));
 
         
     }
 
     public void create() {
-        Request.postRequest(apiBase + "/party/create", gson.toJson(Map.of("sender_uuid", this.ownerUUID, "players", this.players, "public", this.public_)));
+        Request.postRequest(apiBase + "/party/create", gson.toJson(Map.of("sender_uuid", this.owner_uuid, "players", this.players, "public", this.public_)));
     }
 
     public void delete() {
-        parties.remove(UUID.fromString(this.ownerUUID), this);
-        partyInvites.removeAll(UUID.fromString(this.ownerUUID));
+        parties.remove(UUID.fromString(this.owner_uuid), this);
+        partyInvites.removeAll(UUID.fromString(this.owner_uuid));
 
-        Request.postRequest(apiBase + "/party/delete", gson.toJson(Map.of("sender_uuid", this.ownerUUID)));
+        Request.postRequest(apiBase + "/party/delete", gson.toJson(Map.of("sender_uuid", this.owner_uuid)));
     }
 
     public void announce(String text, Map<String, Object> formatMap) {
@@ -159,7 +159,7 @@ public class Party {
             partyMembers.add(np);
         }
 
-        partyMembers.add(NetworkPlayer.resolvePlayer(UUID.fromString(ownerUUID)));
+        partyMembers.add(NetworkPlayer.resolvePlayer(UUID.fromString(owner_uuid)));
 
 
         for (NetworkPlayer np : partyMembers) {
@@ -191,7 +191,7 @@ public class Party {
                 np.sendMessage(MessageGrabber.grab(MessageKey.PARTY_CHAT_MESSAGE), playerFormatter);
         }
 
-        NetworkPlayer owner = NetworkPlayer.resolvePlayer(UUID.fromString(ownerUUID));
+        NetworkPlayer owner = NetworkPlayer.resolvePlayer(UUID.fromString(owner_uuid));
 
         if (!owner.isMutingChannel(partyChannel))
             owner.sendMessage(MessageGrabber.grab(MessageKey.PARTY_CHAT_MESSAGE), playerFormatter);

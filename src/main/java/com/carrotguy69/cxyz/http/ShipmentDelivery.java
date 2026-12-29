@@ -21,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -120,9 +119,6 @@ public class ShipmentDelivery {
 
             updateCachedNames(null, np);
         }
-
-        // stop warning me
-
 
         users.putAll(tempMap);
 
@@ -449,11 +445,11 @@ public class ShipmentDelivery {
         }
 
         if (punishment.getType() == Punishment.PunishmentType.BAN && punishment.isEnforced() && punishment.getEffectiveUntilTimestamp() > TimeUtils.unixTimeNow()) {
-            Ban.enforceBan(Bukkit.getConsoleSender(), punishment, false);
+            Ban.enforce(Bukkit.getConsoleSender(), punishment, false);
         }
 
         if (punishment.getType() == Punishment.PunishmentType.KICK) {
-            Kick.enforceKick(Bukkit.getConsoleSender(), punishment, false);
+            Kick.enforce(Bukkit.getConsoleSender(), punishment, false);
         }
     }
 

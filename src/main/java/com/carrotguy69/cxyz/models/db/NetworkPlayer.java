@@ -5,6 +5,7 @@ import com.carrotguy69.cxyz.cmd.level._LevelExecutor;
 import com.carrotguy69.cxyz.events.custom.LevelUpEvent;
 import com.carrotguy69.cxyz.events.custom.service.EventService;
 import com.carrotguy69.cxyz.http.Request;
+import com.carrotguy69.cxyz.http.RequestResult;
 import com.carrotguy69.cxyz.messages.MessageUtils;
 import com.carrotguy69.cxyz.messages.utils.MapFormatters;
 import com.carrotguy69.cxyz.models.config.PlayerRank;
@@ -29,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import static com.carrotguy69.cxyz.CXYZ.apiBase;
@@ -93,20 +95,21 @@ public class NetworkPlayer {
     public enum MessagePrivacy {
         ALLOWED,
         FRIENDS_ONLY,
-        DISALLOWED
+        DISALLOWED;
     }
 
     public enum FriendRequestPrivacy {
         ALLOWED,
-        DISALLOWED
+        DISALLOWED;
+
     }
 
     public enum PartyInvitePrivacy {
         ALLOWED,
         FRIENDS_ONLY,
-        DISALLOWED
-    }
+        DISALLOWED;
 
+    }
 
     public NetworkPlayer createFromPlayer(Player p) {
         // Goal: Be able to create a representation of a network player to insert into the database.
@@ -211,10 +214,11 @@ public class NetworkPlayer {
                 "uuid=" + getUUID() +
                 ", username='" + getUsername() + '\'' +
                 ", nickname='" + getNickname() + '\'' +
-                ", skin_name='" + getSkinName() + '\'' +
+                ", skinName='" + getSkinName() + '\'' +
                 ", server=" + getServer() +
                 ", online=" + isOnline() +
                 ", firstJoin=" + getFirstJoin() +
+                ", joinPosition=" + getJoinPosition() +
                 ", lastJoin=" + getLastJoin() +
                 ", lastOnline=" + getLastOnline() +
                 ", lastIP='" + getLastIP() + '\'' +
@@ -913,8 +917,8 @@ public class NetworkPlayer {
         Request.postRequest(apiBase + "/user/modify", gson.toJson(this));
     }
 
-    public void create() {
-        Request.postRequest(apiBase + "/user/create", gson.toJson(this));
+    public CompletableFuture<RequestResult> create() {
+        return Request.postRequest(apiBase + "/user/create", gson.toJson(this));
     }
 
     public boolean isMuted() {
@@ -983,5 +987,8 @@ public class NetworkPlayer {
         return join_position;
     }
 
+    public void setJoinPosition(int joinPosition) {
+        this.join_position = joinPosition;
+    }
 
 }

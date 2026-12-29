@@ -88,59 +88,59 @@ public final class Listener {
                     handleSendMessage(data);
                     break;
 
-                case "/usersShipment":
+                case "/shipment/users":
                     initializedMap.put("users", true);
                     handleNetworkPlayerShipment(postData);
                     break;
-                case "/usersDelivery":
+                case "/delivery/users":
                     handleNetworkPlayerDelivery(postData);
                     break;
 
-                case "/partiesShipment":
+                case "/shipment/parties":
                     initializedMap.put("parties", true);
                     handlePartyShipment(postData);
                     break;
-                case "/partiesDelivery":
+                case "/delivery/parties":
                     handlePartyDelivery(postData);
                     break;
 
-                case "/partyInvitesShipment":
+                case "/shipment/party_invites":
                     initializedMap.put("partyInvites", true);
                     handlePartyInviteShipment(postData);
                     break;
-                case "/partyInvitesDelivery":
+                case "/delivery/party_invites":
                     handlePartyInviteDelivery(postData);
                     break;
 
-                case "/punishmentsShipment":
+                case "/shipment/punishments":
                     initializedMap.put("punishments", true);
                     handlePunishmentShipment(postData);
                     break;
-                case "/punishmentsDelivery":
+                case "/delivery/punishments":
                     handlePunishmentDelivery(postData);
                     break;
 
-                case "/messagesShipment":
+                case "/shipment/messages":
                     initializedMap.put("messages", true);
                     handleMessageShipment(postData);
                     break;
-                case "/messagesDelivery":
+                case "/delivery/messages":
                     handleMessageDelivery(postData);
                     break;
 
-                case "/gameStatsShipment":
+                case "/shipment/game_stats":
                     initializedMap.put("gameStats", true);
                     handleGameStatShipment(postData);
                     break;
-                case "/gameStatsDelivery":
+                case "/delivery/game_stats":
                     handleGameStatDelivery(postData);
                     break;
 
-                case "/friendRequestsShipment":
+                case "/shipment/friend_requests":
                     initializedMap.put("friendRequests", true);
                     handleFriendRequestShipment(postData);
                     break;
-                case "/friendRequestsDelivery":
+                case "/delivery/friend_requests":
                     handleFriendRequestDelivery(postData);
                     break;
 
@@ -153,10 +153,12 @@ public final class Listener {
             send(exchange, StatusCodes.OK, "application/json",
                     "{\"status\":\"received\"}");
 
-        } catch (AuthenticationFailException ex) {
+        }
+        catch (AuthenticationFailException ex) {
             send(exchange, StatusCodes.UNAUTHORIZED, "application/json",
                     gson.toJson(Map.of("error", ex.getMessage())));
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             Logger.logStackTrace(ex);
             send(exchange, StatusCodes.BAD_REQUEST, "application/json",
                     gson.toJson(Map.of("error",

@@ -15,20 +15,20 @@ import static com.carrotguy69.cxyz.CXYZ.*;
 public class FriendRequest {
     private final String sender;
     private final String recipient;
-    private final long expireTimestamp;
+    private final long expire_timestamp;
 
     public FriendRequest(String sender, String recipient, long expireTimestamp) {
         this.sender = sender;
         this.recipient = recipient;
-        this.expireTimestamp = expireTimestamp;
+        this.expire_timestamp = expireTimestamp;
     }
 
     public void delete() {
-        Request.postRequest(apiBase + "/friendRequest/delete", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/friend_request/delete", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expire_timestamp)));
     }
 
     public void create() {
-        Request.postRequest(apiBase + "/friendRequest/create", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expireTimestamp)));
+        Request.postRequest(apiBase + "/friend_request/create", gson.toJson(Map.of("sender", sender, "recipient", recipient, "expireTimestamp", expire_timestamp)));
     }
 
     public NetworkPlayer getSender() {
@@ -48,7 +48,7 @@ public class FriendRequest {
     }
 
     public long getExpireTimestamp() {
-        return this.expireTimestamp;
+        return this.expire_timestamp;
     }
 
     public static FriendRequest getLastFriendRequest(NetworkPlayer sender, NetworkPlayer recipient) {
@@ -108,7 +108,7 @@ public class FriendRequest {
         return "FriendRequest{" +
                 "sender='" + sender + '\'' +
                 ", recipient='" + recipient + '\'' +
-                ", expireTimestamp='" + expireTimestamp + '\'' +
+                ", expire_timestamp='" + expire_timestamp + '\'' +
                 '}';
     }
 
@@ -124,7 +124,7 @@ public class FriendRequest {
 
         return Objects.equals(sender, req.sender)
             && Objects.equals(recipient, req.recipient)
-            && expireTimestamp == req.expireTimestamp;
+            && expire_timestamp == req.expire_timestamp;
     }
 
 }

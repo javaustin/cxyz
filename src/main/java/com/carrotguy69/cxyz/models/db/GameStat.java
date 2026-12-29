@@ -19,14 +19,14 @@ public class GameStat {
 
     public static final Multimap<String, GameStat> statIDMap = ArrayListMultimap.create();
 
-    private final UUID uuid;
-    private final String statID;
+    private final UUID player_uuid;
+    private final String stat_id;
     private String value;
     public int version;
 
-    private GameStat(UUID uuid, String statID, String value) {
-        this.uuid = uuid;
-        this.statID = statID;
+    private GameStat(UUID playerUUID, String statID, String value) {
+        this.player_uuid = playerUUID;
+        this.stat_id = statID;
         this.value = value;
         this.version = 0;
     }
@@ -90,7 +90,7 @@ public class GameStat {
 
         else {
             for (GameStat stat : getStatsByUUID(playerUUID)) {
-                if (statID.equalsIgnoreCase(stat.statID))
+                if (statID.equalsIgnoreCase(stat.stat_id))
                     return stat;
             }
         }
@@ -122,11 +122,11 @@ public class GameStat {
     }
 
     public UUID getUUID() {
-        return uuid;
+        return player_uuid;
     }
 
     public String getStatID() {
-        return statID;
+        return stat_id;
     }
 
     public String getValue() {
@@ -137,8 +137,8 @@ public class GameStat {
     @Override
     public String toString() {
         return "GameStat{" +
-        "uuid=" + uuid + "," +
-        "statID=" + statID + "," +
+        "player_uuid=" + player_uuid + "," +
+        "stat_id=" + stat_id + "," +
         "value=" + value + "," +
         "version=" + version + "}";
     }
@@ -150,11 +150,11 @@ public class GameStat {
 
         GameStat otherStat = (GameStat) obj;
 
-        return this.uuid == otherStat.uuid && Objects.equals(this.statID, otherStat.statID);
+        return this.player_uuid == otherStat.player_uuid && Objects.equals(this.stat_id, otherStat.stat_id);
     }
 
     public void sync() {
         this.version += 1;
-        Request.postRequest(apiBase + "/gameStat/set", gson.toJson(this));
+        Request.postRequest(apiBase + "/game_stat/set", gson.toJson(this));
     }
 }

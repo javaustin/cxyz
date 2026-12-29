@@ -1,5 +1,6 @@
 package com.carrotguy69.cxyz.cmd.punishment;
 
+import com.carrotguy69.cxyz.CXYZ;
 import com.carrotguy69.cxyz.cmd.Broadcast;
 import com.carrotguy69.cxyz.messages.MessageKey;
 import com.carrotguy69.cxyz.messages.MessageUtils;
@@ -9,6 +10,7 @@ import com.carrotguy69.cxyz.models.db.NetworkPlayer;
 import com.carrotguy69.cxyz.models.db.Punishment;
 import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.models.config.CommandRestriction;
+import com.carrotguy69.cxyz.utils.JsonConverters;
 import com.carrotguy69.cxyz.utils.ObjectUtils;
 import com.carrotguy69.cxyz.utils.TimeUtils;
 import org.bukkit.Bukkit;
@@ -50,7 +52,7 @@ public class Ban implements CommandExecutor {
         if (CommandRestriction.handleRestricted(node, sender))
             return true;
 
-        boolean silent = false;
+        boolean silent = false; // if silent=true: a public announcement will not be sent. If no public announcement is set, this setting is irrelevant.
         boolean force = false; // In the future we will use this to skip a GUI menu
 
         if (List.of(args).contains("-s")) {
@@ -157,8 +159,6 @@ public class Ban implements CommandExecutor {
                 return;
             }
 
-            // This is just for logging purposes, when a player tries to talk or reconnect,
-            // the server generates the message based off of the NetworkPlayer information it has right now.
             modUUID = moderator.getUUID().toString();
             modUsername = moderator.getUsername();
         }
@@ -180,12 +180,6 @@ public class Ban implements CommandExecutor {
 
         long expireDuration = (configYaml.getLong("punishments.defaults.durations.expire.ban", -1));
 
-        // todo: for all punishment routes; remove the guesstimate and set the ID to 0 as default.
-        //       the punishment message and actions should wait till we receive an accurate ID
-        //       (1 second max until we guesstimate the id and continue)
-        //       when calling punishment.set(), use its completable future return value to find the corrected punishment record..
-        //       .. then execute the flow
-
         punishment.setID(Punishment.guessNextID());
 
         punishment.setUUID(player.getUUID().toString());
@@ -200,14 +194,36 @@ public class Ban implements CommandExecutor {
         punishment.setEnforced(true);
         punishment.setSilent(silent);
 
-        punishment.set(); // todo: use the completable future return value, and wait for the corrected record (or 1s max). then continue
+        punishment.set()
+            .thenAccept(res -> {
+                Map<String, Object> responseJSON = JsonConverters.toMap(res.responseBody);
 
-        punishmentIDMap.put(punishment.getID(), punishment); // todo: think about this carefully
+                Object punishmentObject = responseJSON.get("punishment");
 
-        enforceBan(sender, punishment, true);
+                if (punishmentObject != null) {
+                    Map<String, Object> punishmentJSON = (Map<String, Object>) punishmentObject;
+
+                    int correctID = (int) punishmentJSON.get("id");
+
+                    punishment.setID(correctID);
+                }
+            })
+            .whenComplete((_, error) -> {
+                // Runs regardless of error
+
+                if (error != null) {
+                    Logger.severe("Punishment response failed! Applying locally");
+                }
+
+                punishmentIDMap.put(punishment.getID(), punishment);
+
+                Bukkit.getScheduler().runTask(CXYZ.plugin, _ ->
+                        enforce(sender, punishment, true)
+                );
+            });
     }
 
-    public static void enforceBan(CommandSender sender, Punishment punishment, boolean forwardToOtherServers) {
+    public static void enforce(CommandSender sender, Punishment punishment, boolean forwardToOtherServers) {
         Player player = Bukkit.getPlayer(UUID.fromString(punishment.getTargetUUID()));
 
         Map<String, Object> commonMap = MapFormatters.punishmentFormatter(sender, punishment);

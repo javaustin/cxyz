@@ -211,13 +211,6 @@ public class Skin implements CommandExecutor {
     }
 
 
-
-    // todo: comment out
-    /**
-     * Re-register the profile with every client currently tracking the player.
-     * setPlayerProfile handles this on Paper, while the hide/show fallback also
-     * refreshes clients that have cached the old player-info skin properties.
-     */
     public static void applyProfile(Player target, PlayerProfile profile) {
         target.setPlayerProfile(profile);
 

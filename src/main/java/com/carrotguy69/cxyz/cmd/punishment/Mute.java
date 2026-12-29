@@ -1,5 +1,6 @@
 package com.carrotguy69.cxyz.cmd.punishment;
 
+import com.carrotguy69.cxyz.CXYZ;
 import com.carrotguy69.cxyz.cmd.Broadcast;
 import com.carrotguy69.cxyz.messages.MessageKey;
 import com.carrotguy69.cxyz.messages.MessageUtils;
@@ -9,8 +10,10 @@ import com.carrotguy69.cxyz.models.db.NetworkPlayer;
 import com.carrotguy69.cxyz.models.db.Punishment;
 import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.models.config.CommandRestriction;
+import com.carrotguy69.cxyz.utils.JsonConverters;
 import com.carrotguy69.cxyz.utils.ObjectUtils;
 import com.carrotguy69.cxyz.utils.TimeUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -19,6 +22,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static com.carrotguy69.cxyz.CXYZ.configYaml;
 import static com.carrotguy69.cxyz.CXYZ.punishmentIDMap;
@@ -194,9 +198,38 @@ public class Mute implements CommandExecutor {
         punishment.setEnforced(true);
         punishment.setSilent(silent);
 
-        punishment.set();
+        punishment.set()
+                .thenAccept(res -> {
+                    Map<String, Object> responseJSON = JsonConverters.toMap(res.responseBody);
 
-        punishmentIDMap.put(punishment.getID(), punishment);
+                    Object punishmentObject = responseJSON.get("punishment");
+
+                    if (punishmentObject != null) {
+                        Map<String, Object> punishmentJSON = (Map<String, Object>) punishmentObject;
+
+                        int correctID = (int) punishmentJSON.get("id");
+
+                        punishment.setID(correctID);
+                    }
+                })
+                .whenComplete((_, error) -> {
+                    // Runs regardless of error
+
+                    if (error != null) {
+                        Logger.severe("Punishment response failed! Applying locally");
+                    }
+
+                    punishmentIDMap.put(punishment.getID(), punishment);
+
+                    Bukkit.getScheduler().runTask(CXYZ.plugin, _ ->
+                            notify(sender, punishment, true)
+                    );
+                });
+
+    }
+
+    public static void notify(CommandSender sender, Punishment punishment, boolean forwardToOtherServers) {
+        Player player = Bukkit.getPlayer(UUID.fromString(punishment.getTargetUUID()));
 
         Map<String, Object> commonMap = MapFormatters.punishmentFormatter(sender, punishment);
 
@@ -205,14 +238,8 @@ public class Mute implements CommandExecutor {
         String logMessage = MessageGrabber.grab(MessageKey.PUNISHMENT_MUTE_LOG_MESSAGE, commonMap);
         String announcement = MessageGrabber.grab(MessageKey.PUNISHMENT_MUTE_ANNOUNCEMENT, commonMap);
 
-
-        if (!playerMessage.isEmpty() && player.isOnline()) {
-            MessageUtils.sendParsedMessage(player.getPlayer(), MessageKey.PUNISHMENT_MUTE_INITIAL_PLAYER_MESSAGE, commonMap);
-        }
-
-        // We shouldn't send two different messages to the player
-        else if (!playerMessage.isEmpty()) {
-            MessageUtils.sendParsedMessage(player.getPlayer(), MessageKey.PUNISHMENT_MUTE_PLAYER_MESSAGE, commonMap);
+        if (!playerMessage.isEmpty() && player != null) {
+            MessageUtils.sendParsedMessage(player, MessageKey.PUNISHMENT_MUTE_INITIAL_PLAYER_MESSAGE, commonMap);
         }
 
         if (!modMessage.isEmpty()) {
@@ -223,8 +250,8 @@ public class Mute implements CommandExecutor {
             Logger.punishment(MessageGrabber.grab(MessageKey.PUNISHMENT_MUTE_LOG_MESSAGE), commonMap);
         }
 
-        if (!silent && !announcement.isEmpty())
-            Broadcast.broadcast(MessageGrabber.grab(MessageKey.PUNISHMENT_MUTE_ANNOUNCEMENT), commonMap, true);
+        if (!punishment.isSilent() && !announcement.isEmpty())
+            Broadcast.broadcast(MessageGrabber.grab(MessageKey.PUNISHMENT_MUTE_ANNOUNCEMENT), commonMap, forwardToOtherServers);
     }
 
 

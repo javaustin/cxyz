@@ -25,18 +25,18 @@ import static com.carrotguy69.cxyz.CXYZ.punishmentLastID;
 public class Punishment {
 
     private long id;
-    private String uuid;
-    private String username;
-    private String modUUID;
-    private String modUsername;
+    private String target_uuid;
+    private String target_username;
+    private String mod_uuid;
+    private String mod_username;
     private String type;
-    private long issuedTimestamp;
-    private long effectiveUntilTimestamp;
-    private long expireTimestamp;
+    private long issued_timestamp;
+    private long effective_until_timestamp;
+    private long expire_timestamp;
     private String reason;
     private int enforced;
-    private String editorModUUID;
-    private String editorModUsername;
+    private String editor_mod_uuid;
+    private String editor_mod_username;
     private int silent;
 
     public enum PunishmentType {
@@ -51,19 +51,19 @@ public class Punishment {
     }
 
     public String getTargetUUID() {
-        return uuid;
+        return target_uuid;
     }
 
     public String getTargetUsername() {
-        return username;
+        return target_username;
     }
 
     public String getModUUID() {
-        return modUUID;
+        return mod_uuid;
     }
 
     public String getModUsername() {
-        return modUsername;
+        return mod_username;
     }
 
     public PunishmentType getType() {
@@ -71,15 +71,15 @@ public class Punishment {
     }
 
     public long getIssuedTimestamp() {
-        return issuedTimestamp;
+        return issued_timestamp;
     }
 
     public long getEffectiveUntilTimestamp() {
-        return effectiveUntilTimestamp;
+        return effective_until_timestamp;
     }
 
     public long getExpireTimestamp() {
-        return expireTimestamp;
+        return expire_timestamp;
     }
 
     public String getReason() {
@@ -91,11 +91,11 @@ public class Punishment {
     }
 
     public String getEditorModUUID() {
-        return editorModUUID;
+        return editor_mod_uuid;
     }
 
     public String getEditorModUsername() {
-        return editorModUsername;
+        return editor_mod_username;
     }
 
     public boolean isSilent() {
@@ -106,18 +106,19 @@ public class Punishment {
     public String toString() {
         return "Punishment{" +
                 "id=" + id +
-                ",targetUUID=" + uuid +
-                ",targetUsername=" + username +
-                ",modUUID=" + modUUID +
-                ",modUsername=" + modUsername +
+                ",targetUUID=" + target_uuid +
+                ",targetUsername=" + target_username +
+                ",modUUID=" + mod_uuid +
+                ",modUsername=" + mod_username +
                 ",type=" + type +
-                ",issuedTimestamp=" + issuedTimestamp +
-                ",effectiveUntilTimestamp=" + effectiveUntilTimestamp +
-                ",expireTimestamp=" + expireTimestamp +
+                ",issuedTimestamp=" + issued_timestamp +
+                ",effectiveUntilTimestamp=" + effective_until_timestamp +
+                ",expireTimestamp=" + expire_timestamp +
                 ",reason=" + reason +
                 ",enforced=" + enforced +
-                ",editorModUUID=" + editorModUUID +
-                ",editorModUsername=" + editorModUsername +
+                ",editorModUUID=" + editor_mod_uuid +
+                ",editorModUsername=" + editor_mod_username +
+                ",silent=" + isSilent() +
                 "}";
     }
 
@@ -130,18 +131,13 @@ public class Punishment {
             return false;
 
         return Objects.equals(id, pun.id)
-                && Objects.equals(uuid, pun.uuid)
-                && Objects.equals(modUUID, pun.modUUID)
-                && Objects.equals(issuedTimestamp, pun.issuedTimestamp);
+                && Objects.equals(target_uuid, pun.target_uuid)
+                && Objects.equals(mod_uuid, pun.mod_uuid)
+                && Objects.equals(issued_timestamp, pun.issued_timestamp);
     }
 
     public boolean isPermanent() {
-        return effectiveUntilTimestamp == -1;
-    }
-
-
-    public boolean hasDuration() {
-        return !Objects.equals(this.getType(), PunishmentType.MUTE) || !Objects.equals(this.getType(), PunishmentType.BAN);
+        return effective_until_timestamp == -1;
     }
 
     public void setID(long id) {
@@ -149,19 +145,19 @@ public class Punishment {
     }
 
     public void setUUID(String uuid) {
-        this.uuid = uuid;
+        this.target_uuid = uuid;
     }
 
     public void setTargetUsername(String username) {
-        this.username = username;
+        this.target_username = username;
     }
 
     public void setModUsername(String modUsername) {
-        this.modUsername = modUsername;
+        this.mod_username = modUsername;
     }
 
     public void setModUUID(String modUUID) {
-        this.modUUID = modUUID;
+        this.mod_uuid = modUUID;
     }
 
     public void setType(String type) {
@@ -169,15 +165,15 @@ public class Punishment {
     }
 
     public void setEffectiveUntilTimestamp(long effectiveUntilTimestamp) {
-        this.effectiveUntilTimestamp = effectiveUntilTimestamp;
+        this.effective_until_timestamp = effectiveUntilTimestamp;
     }
 
     public void setExpireTimestamp(long expireTimestamp) {
-        this.expireTimestamp = expireTimestamp;
+        this.expire_timestamp = expireTimestamp;
     }
 
     public void setIssuedTimestamp(long issuedTimestamp) {
-        this.issuedTimestamp = issuedTimestamp;
+        this.issued_timestamp = issuedTimestamp;
     }
 
     public void setReason(String reason) {
@@ -194,11 +190,11 @@ public class Punishment {
     }
 
     public void setEditorModUUID(String editorModUUID) {
-        this.editorModUUID = editorModUUID;
+        this.editor_mod_uuid = editorModUUID;
     }
 
     public void setEditorModUsername(String username) {
-        this.editorModUsername = username;
+        this.editor_mod_username = username;
     }
 
     public void setSilent(boolean value) {
@@ -263,8 +259,8 @@ public class Punishment {
     public static long guessNextID() {
         Punishment lastPunishment = getLastGlobalPunishment();
 
-        if (lastPunishment == null) {
-            Logger.debugPunishment("No last punishment found (now guessing based off punishmentSeq)");
+        if (lastPunishment == null || lastPunishment.getID() < punishmentLastID) {
+            Logger.debugPunishment("Guessing punishment ID.");
             return punishmentLastID + 1;
         }
 
