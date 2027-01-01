@@ -1,5 +1,6 @@
 package com.carrotguy69.cxyz.events.bukkit;
 
+import com.carrotguy69.cxyz.cmd.Skin;
 import com.carrotguy69.cxyz.messages.utils.MapFormatters;
 import com.carrotguy69.cxyz.models.db.NetworkPlayer;
 import com.carrotguy69.cxyz.utils.TimeUtils;
@@ -13,6 +14,7 @@ public class LeaveEvent {
 
     public static void onLeave(PlayerQuitEvent e) {
         Player p = e.getPlayer();
+        Skin.onLeave(p);
 
         NetworkPlayer np = NetworkPlayer.resolvePlayer(p.getUniqueId());
 

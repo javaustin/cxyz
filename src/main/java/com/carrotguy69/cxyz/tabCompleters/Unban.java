@@ -58,9 +58,9 @@ public class Unban implements TabCompleter {
     private List<String> getBannedUsernames() {
         List<String> bannedUsernames = new ArrayList<>();
 
-        Map<Long, Punishment> map = Map.copyOf(punishmentIDMap);
+        Map<Integer, Punishment> map = Map.copyOf(punishmentIDMap);
 
-        for (Map.Entry<Long, Punishment> entry : map.entrySet()) {
+        for (Map.Entry<Integer, Punishment> entry : map.entrySet()) {
             Punishment punishment = entry.getValue();
             if (punishment.isEnforced() && Objects.equals(punishment.getType(), Punishment.PunishmentType.BAN)) {
                 bannedUsernames.add(punishment.getTargetUsername());

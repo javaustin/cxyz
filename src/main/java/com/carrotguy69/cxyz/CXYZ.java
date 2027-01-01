@@ -26,7 +26,6 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.destroystokyo.paper.profile.ProfileProperty;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -51,8 +50,6 @@ import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.profile.PlayerTextures;
-import org.bukkit.profile.PlayerProfile;
 import org.bukkit.scheduler.BukkitRunnable;
 import net.kyori.adventure.text.Component;
 
@@ -99,7 +96,7 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static List<String> uuids = new ArrayList<>();
     public static List<String> usernames = new ArrayList<>();
 
-    public static Map<Long, Punishment> punishmentIDMap = new ConcurrentHashMap<>(); // This is the real unique map that stores all punishments.
+    public static Map<Integer, Punishment> punishmentIDMap = new ConcurrentHashMap<>(); // This is the real unique map that stores all punishments.
     public static Map<UUID, Party> parties = new ConcurrentHashMap<>(); // <Owner, Party>
     public static Multimap<UUID, FriendRequest> friendRequests = ArrayListMultimap.create(); // The UUID is the sender (the one who sent the friend request)
     public static Multimap<UUID, PartyInvite> partyInvites = ArrayListMultimap.create(); // The UUID is the sender (the one who sent the invite)
@@ -127,14 +124,6 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
     public static Map<UUID, Long> lastMessage = new HashMap<>();
     public static Map<UUID, Long> lastCommand = new ConcurrentHashMap<>();
     public static Map<UUID, Map<String, Long>> lastCommandByLine = new ConcurrentHashMap<>();
-
-    // Stores by lowercase username (not case-correct), and contains an object with the case-correct username and textures
-    public static Map<String, CachedPlayerProfile> cachedSkins = new HashMap<>();
-    public static Map<UUID, PlayerProfile> originalPlayerProfiles = new HashMap<>();
-
-    // A class for storing textures for the cachedSkins hashmap. Contains the case-correct username and textures
-    public record CachedPlayerProfile(String trueUsername, PlayerTextures textures,
-                                      Set<ProfileProperty> properties) {}
 
     public static int punishmentLastID = 0;
     public static int globalMaxJoinPosition = 0;
@@ -294,11 +283,11 @@ public final class CXYZ extends JavaPlugin implements org.bukkit.event.Listener 
 
         initializedMap.put("users", false);
         initializedMap.put("parties", false);
-        initializedMap.put("partyInvites", false);
+        initializedMap.put("party_invites", false);
         initializedMap.put("messages", false);
         initializedMap.put("punishments", false);
-        initializedMap.put("friendRequests", false);
-        initializedMap.put("gameStats", false);
+        initializedMap.put("friend_requests", false);
+        initializedMap.put("game_stats", false);
 
         Logger.info("🔁 Requesting cached data from API...");
         Bukkit.getScheduler().runTaskLater(plugin, Startup::requestCacheShipments, 1L);

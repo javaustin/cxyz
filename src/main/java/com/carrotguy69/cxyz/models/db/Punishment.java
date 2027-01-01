@@ -24,7 +24,7 @@ import static com.carrotguy69.cxyz.CXYZ.punishmentLastID;
 
 public class Punishment {
 
-    private long id;
+    private int id;
     private String target_uuid;
     private String target_username;
     private String mod_uuid;
@@ -46,7 +46,7 @@ public class Punishment {
         BAN
     }
 
-    public long getID() {
+    public int getID() {
         return id;
     }
 
@@ -140,7 +140,7 @@ public class Punishment {
         return effective_until_timestamp == -1;
     }
 
-    public void setID(long id) {
+    public void setID(int id) {
         this.id = id;
     }
 
@@ -256,7 +256,7 @@ public class Punishment {
     }
 
     // This is our best guesstimate of the last global punishment ID
-    public static long guessNextID() {
+    public static int guessNextID() {
         Punishment lastPunishment = getLastGlobalPunishment();
 
         if (lastPunishment == null || lastPunishment.getID() < punishmentLastID) {
@@ -270,7 +270,7 @@ public class Punishment {
     public static List<Punishment> getPlayerPunishments(NetworkPlayer np) {
         List<Punishment> list = new ArrayList<>();
 
-        for (Map.Entry<Long, Punishment> entry : punishmentIDMap.entrySet()) {
+        for (Map.Entry<Integer, Punishment> entry : punishmentIDMap.entrySet()) {
             if (Objects.equals(entry.getValue().getTargetUUID(), np.getUUID().toString())) {
                 list.add(entry.getValue());
             }

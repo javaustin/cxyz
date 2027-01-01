@@ -58,9 +58,9 @@ public class Unmute implements TabCompleter {
     private List<String> getMutedUsernames() {
         List<String> bannedUsernames = new ArrayList<>();
 
-        Map<Long, Punishment> map = Map.copyOf(punishmentIDMap);
+        Map<Integer, Punishment> map = Map.copyOf(punishmentIDMap);
 
-        for (Map.Entry<Long, Punishment> entry : map.entrySet()) {
+        for (Map.Entry<Integer, Punishment> entry : map.entrySet()) {
             Punishment punishment = entry.getValue();
             if (punishment.isEnforced() && Objects.equals(punishment.getType(), Punishment.PunishmentType.MUTE)) {
                 bannedUsernames.add(punishment.getTargetUsername());

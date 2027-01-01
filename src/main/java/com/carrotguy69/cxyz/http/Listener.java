@@ -105,7 +105,7 @@ public final class Listener {
                     break;
 
                 case "/shipment/party_invites":
-                    initializedMap.put("partyInvites", true);
+                    initializedMap.put("party_invites", true);
                     handlePartyInviteShipment(postData);
                     break;
                 case "/delivery/party_invites":
@@ -129,7 +129,7 @@ public final class Listener {
                     break;
 
                 case "/shipment/game_stats":
-                    initializedMap.put("gameStats", true);
+                    initializedMap.put("game_stats", true);
                     handleGameStatShipment(postData);
                     break;
                 case "/delivery/game_stats":
@@ -137,7 +137,7 @@ public final class Listener {
                     break;
 
                 case "/shipment/friend_requests":
-                    initializedMap.put("friendRequests", true);
+                    initializedMap.put("friend_requests", true);
                     handleFriendRequestShipment(postData);
                     break;
                 case "/delivery/friend_requests":

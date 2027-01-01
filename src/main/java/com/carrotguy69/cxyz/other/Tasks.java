@@ -173,7 +173,8 @@ public class Tasks {
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                punishmentLastID = (int) JsonConverters.toMap(result.responseBody).get("id");
+                // Java thinks that the result is a double, so we explicitly define it, then round it, then cast to int.
+                punishmentLastID = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("id"));
             });
 
         });
@@ -191,7 +192,8 @@ public class Tasks {
                 return;
 
             Bukkit.getScheduler().runTask(plugin, () -> {
-                globalMaxJoinPosition = (int) JsonConverters.toMap(result.responseBody).get("join_position");
+                // Java thinks that the result is a double, so we explicitly define it, then round it, then cast to int.
+                globalMaxJoinPosition = (int) Math.round((double) JsonConverters.toMap(result.responseBody).get("join_position"));
             });
 
         });

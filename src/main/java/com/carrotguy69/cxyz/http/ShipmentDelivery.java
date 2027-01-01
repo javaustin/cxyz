@@ -358,7 +358,7 @@ public class ShipmentDelivery {
 
         List<Punishment> punishments = wrapper.getData();
 
-        Map<Long, Punishment> tempMap2 = new HashMap<>();
+        Map<Integer, Punishment> tempMap2 = new HashMap<>();
 
         for (Punishment punishment : punishments) {
             // Shipments will not give us data formatted in (key, object/value), it will just give us a list of values.
@@ -371,7 +371,7 @@ public class ShipmentDelivery {
 
         Tasks.getPunishmentLastID();
 
-        punishmentLastID = punishmentIDMap.keySet().stream().max(Long::compareTo).orElseThrow().intValue();
+        punishmentLastID = punishmentIDMap.keySet().stream().max(Integer::compareTo).orElse(0);
 
         Logger.info("✅ Punishment table shipment received!");
     }

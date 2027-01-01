@@ -8,6 +8,7 @@ import com.carrotguy69.cxyz.messages.MessageUtils;
 import com.carrotguy69.cxyz.other.Logger;
 import com.carrotguy69.cxyz.webhook.DiscordWebhook;
 import net.md_5.bungee.api.ChatColor;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
@@ -252,11 +253,18 @@ public abstract class BaseChannel {
 
 
     public void sendChannelMessage(String chatFormat, Map<String, Object> formatMap, boolean forwardToOtherServers) {
-        BaseChannel.sendChannelMessage(this, chatFormat, formatMap);
+//        BaseChannel.sendChannelMessage(this, chatFormat, formatMap);
 
         String stripped = MessageParser.getStrippedText(new MessageParser(chatFormat, formatMap).parse());
 
-        Logger.debugMessage("Channel message content (stripped): " + stripped);
+        if (this.getWebhookURL() != null && !this.getWebhookURL().isBlank()) {
+
+            DiscordWebhook webhook = new DiscordWebhook(
+                    this.getWebhookURL(),
+                    ChatColor.stripColor(f(formatPlaceholders(stripped, formatMap)))
+            );
+            webhook.send();
+        }
 
         if (forwardToOtherServers) {
             Request.postRequest(apiBase + "/send_message", gson.toJson(
@@ -266,15 +274,16 @@ public abstract class BaseChannel {
                             "format_map", formatMap
                     )
             ));
+
         }
 
-        else if (this.getWebhookURL() != null && !this.getWebhookURL().isBlank()) {
 
-            DiscordWebhook webhook = new DiscordWebhook(
-                    this.getWebhookURL(),
-                    ChatColor.stripColor(f(formatPlaceholders(stripped, formatMap)))
-            );
-            webhook.send();
+        else {
+            TextComponent component = MessageUtils.createMessage(chatFormat, formatMap);
+
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.spigot().sendMessage(component);
+            }
         }
     }
 

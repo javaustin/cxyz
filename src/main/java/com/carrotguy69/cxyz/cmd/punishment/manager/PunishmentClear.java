@@ -59,16 +59,16 @@ public class PunishmentClear implements CommandExecutor {
             return true;
         }
 
-        List<Long> toRemove = new ArrayList<>();
+        List<Integer> toRemove = new ArrayList<>();
 
-        for (Map.Entry<Long, Punishment> entry : punishmentIDMap.entrySet()) {
+        for (Map.Entry<Integer, Punishment> entry : punishmentIDMap.entrySet()) {
             if (Objects.equals(entry.getValue().getTargetUUID(), target.getUUID().toString())) {
                 toRemove.add(entry.getKey());
             }
         }
 
-        for (long l : toRemove) {
-            punishmentIDMap.remove(l);
+        for (int i : toRemove) {
+            punishmentIDMap.remove(i);
         }
 
         Map<String, Object> commonMap = MapFormatters.playerFormatter(target);

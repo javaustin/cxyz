@@ -98,15 +98,9 @@ public class JoinEvent {
             Vanish.setVanish(np, false);
         }
 
-        // in case there is a chat tag or rank thing
-        np.updateDisplayNames();
-
-        // Restore the actual profile name after reconnecting. The NetworkPlayer
-        // username remains the real account identity used by network sync.
+        // Capture the login textures before changing the profile name.
+        Skin.onJoin(p);
         Nickname.applyProfileName(p);
-
-        Skin.equipSkin(null, p);
-
 
         if (!create) {
             // Creating a user requires an async database response, so it dispatches the event asynchronously.
